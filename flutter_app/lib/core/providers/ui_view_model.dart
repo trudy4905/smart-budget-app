@@ -14,8 +14,8 @@ class UiViewModel extends ChangeNotifier {
   DateTime assetReferenceDate = DateTime.now();
 
   bool isAccountsExpanded = true;
-  bool isRecurringIncomeExpanded = true;
-  bool isRecurringExpenseExpanded = true;
+  bool isRecurringIncomeExpanded = false;
+  bool isRecurringExpenseExpanded = false;
   bool isAssetVisible = true;
 
   List<String> dashboardItemOrder = [
@@ -39,8 +39,8 @@ class UiViewModel extends ChangeNotifier {
       dashboardItemOrder = orderStr;
     }
     isAccountsExpanded = await _storageService.loadBool('isAccountsExpanded') ?? true;
-    isRecurringIncomeExpanded = await _storageService.loadBool('isRecurringIncomeExpanded') ?? true;
-    isRecurringExpenseExpanded = await _storageService.loadBool('isRecurringExpenseExpanded') ?? true;
+    isRecurringIncomeExpanded = await _storageService.loadBool('isRecurringIncomeExpanded_v2') ?? false;
+    isRecurringExpenseExpanded = await _storageService.loadBool('isRecurringExpenseExpanded_v2') ?? false;
     isAssetVisible = await _storageService.loadBool('isAssetVisible') ?? true;
     notifyListeners();
   }
@@ -86,13 +86,13 @@ class UiViewModel extends ChangeNotifier {
   void toggleRecurringIncomeExpanded() {
     isRecurringIncomeExpanded = !isRecurringIncomeExpanded;
     notifyListeners();
-    _storageService.saveBool('isRecurringIncomeExpanded', isRecurringIncomeExpanded);
+    _storageService.saveBool('isRecurringIncomeExpanded_v2', isRecurringIncomeExpanded);
   }
 
   void toggleRecurringExpenseExpanded() {
     isRecurringExpenseExpanded = !isRecurringExpenseExpanded;
     notifyListeners();
-    _storageService.saveBool('isRecurringExpenseExpanded', isRecurringExpenseExpanded);
+    _storageService.saveBool('isRecurringExpenseExpanded_v2', isRecurringExpenseExpanded);
   }
 
   void toggleAssetVisible() {
@@ -125,8 +125,8 @@ class UiViewModel extends ChangeNotifier {
     drawerFilter = 'all';
     assetReferenceDate = now;
     isAccountsExpanded = true;
-    isRecurringIncomeExpanded = true;
-    isRecurringExpenseExpanded = true;
+    isRecurringIncomeExpanded = false;
+    isRecurringExpenseExpanded = false;
     isAssetVisible = true;
     dashboardItemOrder = [
       'income',
@@ -140,8 +140,8 @@ class UiViewModel extends ChangeNotifier {
     notifyListeners();
     _storageService.saveDashboardItemOrder(dashboardItemOrder);
     _storageService.saveBool('isAccountsExpanded', true);
-    _storageService.saveBool('isRecurringIncomeExpanded', true);
-    _storageService.saveBool('isRecurringExpenseExpanded', true);
+    _storageService.saveBool('isRecurringIncomeExpanded_v2', false);
+    _storageService.saveBool('isRecurringExpenseExpanded_v2', false);
     _storageService.saveBool('isAssetVisible', true);
   }
 }
