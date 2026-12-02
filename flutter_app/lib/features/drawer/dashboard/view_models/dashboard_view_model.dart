@@ -12,6 +12,9 @@ class DashboardViewModel extends ChangeNotifier {
   final TransactionViewModel transactionVM;
   final UiViewModel uiVM;
 
+  Map<String, List<Transaction>>? _txByDateCache;
+  final Map<String, List<Transaction>> _cardBillEventsCache = {};
+
   DashboardViewModel(this.accountVM, this.transactionVM, this.uiVM) {
     accountVM.addListener(_onChanged);
     transactionVM.addListener(_onChanged);
@@ -27,6 +30,8 @@ class DashboardViewModel extends ChangeNotifier {
   }
 
   void _onChanged() {
+    _txByDateCache = null;
+    _cardBillEventsCache.clear();
     notifyListeners();
   }
 
@@ -129,16 +134,42 @@ class DashboardViewModel extends ChangeNotifier {
   // -------------------------------------------------------------
   // 거래 조회 (원본 거래만 반환)
   // -------------------------------------------------------------
+  Map<String, List<Transaction>> _buildTxByDateIndex() {
+    final map = <String, List<Transaction>>{};
+    for (final t in transactions) {
+      if (!isTransactionMatchingSelection(t)) continue;
+      map.putIfAbsent(t.date, () => <Transaction>[]).add(t);
+    }
+    return map;
+  }
+
   /// 달력 표시용: 실제 거래 + 결제일의 카드대금 일정.
   /// 카드대금 일정은 화면 표시 전용이며 어떤 집계에도 사용하지 않는다.
   List<Transaction> getTransactionsForDate(String dateStr) {
     final date = _parseDate(dateStr);
-    if (date == null) return [];
+    if (date == null) return const [];
 
-    final realTxs = transactions.where((t) => t.date == dateStr && isTransactionMatchingSelection(t));
-    final billEvents = _cardBillEvents(date.year, date.month)
-        .where((t) => t.date == dateStr && isTransactionMatchingSelection(t));
+    _txByDateCache ??= _buildTxByDateIndex();
+    final realTxs = _txByDateCache![dateStr];
 
+    final monthKey = '${date.year}_${date.month}';
+    final monthBills = _cardBillEventsCache.putIfAbsent(
+      monthKey,
+      () => _cardBillEvents(date.year, date.month)
+          .where((t) => isTransactionMatchingSelection(t))
+          .toList(),
+    );
+
+    List<Transaction>? billEvents;
+    for (final b in monthBills) {
+      if (b.date == dateStr) {
+        (billEvents ??= <Transaction>[]).add(b);
+      }
+    }
+
+    if (realTxs == null && billEvents == null) return const [];
+    if (billEvents == null) return realTxs!;
+    if (realTxs == null) return billEvents;
     return [...realTxs, ...billEvents];
   }
 

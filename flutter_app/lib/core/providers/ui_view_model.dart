@@ -46,11 +46,23 @@ class UiViewModel extends ChangeNotifier {
   }
 
   void setCurrentDate(DateTime d) {
-    currentDate = DateTime(d.year, d.month, 1);
+    final next = DateTime(d.year, d.month, 1);
+    if (currentDate == next) return;
+    currentDate = next;
     notifyListeners();
   }
 
   void setSelectedDate(String dateStr) {
+    if (selectedDateStr == dateStr) return;
+    selectedDateStr = dateStr;
+    notifyListeners();
+  }
+
+  /// 월 변경과 선택 날짜 변경을 단일 알림으로 묶어 중복 리빌드를 방지합니다.
+  void setCurrentAndSelectedDate(DateTime monthDate, String dateStr) {
+    final nextMonth = DateTime(monthDate.year, monthDate.month, 1);
+    if (currentDate == nextMonth && selectedDateStr == dateStr) return;
+    currentDate = nextMonth;
     selectedDateStr = dateStr;
     notifyListeners();
   }

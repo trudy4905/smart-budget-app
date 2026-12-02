@@ -68,8 +68,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       key: _carouselKey,
                       currentDate: uiVM.currentDate,
                       onMonthSelected: (month) {
-                        uiVM.setCurrentDate(month);
-                        uiVM.setSelectedDate('${month.year}-${month.month.toString().padLeft(2, '0')}-01');
+                        uiVM.setCurrentAndSelectedDate(
+                          month,
+                          '${month.year}-${month.month.toString().padLeft(2, '0')}-01',
+                        );
                       },
                     ),
                     Expanded(
@@ -78,8 +80,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         onPageChanged: (index) {
                           final newDate = DateTime(2000 + (index ~/ 12), (index % 12) + 1, 1);
                           if (uiVM.currentDate.year != newDate.year || uiVM.currentDate.month != newDate.month) {
-                            uiVM.setCurrentDate(newDate);
-                            uiVM.setSelectedDate('${newDate.year}-${newDate.month.toString().padLeft(2, '0')}-01');
+                            uiVM.setCurrentAndSelectedDate(
+                              newDate,
+                              '${newDate.year}-${newDate.month.toString().padLeft(2, '0')}-01',
+                            );
                             _carouselKey.currentState?.scrollToActive();
                           }
                         },
@@ -99,14 +103,18 @@ class _HomeScreenState extends State<HomeScreen> {
                                         getTransactionsForDate: context.read<DashboardViewModel>().getTransactionsForDate,
                                         getCategoryInfo: catVM.getCategoryInfo,
                                         onDateSelected: (dateStr, isOtherMonth) {
-                                          uiVM.setSelectedDate(dateStr);
                                           if (isOtherMonth) {
                                             final parts = dateStr.split('-');
                                             if (parts.length == 3) {
-                                              uiVM.setCurrentDate(DateTime(int.parse(parts[0]), int.parse(parts[1]), 1));
+                                              uiVM.setCurrentAndSelectedDate(
+                                                DateTime(int.parse(parts[0]), int.parse(parts[1]), 1),
+                                                dateStr,
+                                              );
                                               _carouselKey.currentState?.scrollToActive();
+                                              return;
                                             }
                                           }
+                                          uiVM.setSelectedDate(dateStr);
                                         },
                                       ),
                                     ),
@@ -193,8 +201,10 @@ class _HomeScreenState extends State<HomeScreen> {
           GestureDetector(
             onTap: () {
               final today = DateTime.now();
-              uiVM.setCurrentDate(today);
-              uiVM.setSelectedDate('${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}');
+              uiVM.setCurrentAndSelectedDate(
+                today,
+                '${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}',
+              );
               _carouselKey.currentState?.scrollToActive();
             },
             child: Container(
@@ -247,8 +257,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 final isActive = displayYear == uiVM.currentDate.year && i + 1 == uiVM.currentDate.month;
                 return GestureDetector(
                   onTap: () {
-                    uiVM.setCurrentDate(DateTime(displayYear, i + 1, 1));
-                    uiVM.setSelectedDate('$displayYear-${(i + 1).toString().padLeft(2, '0')}-01');
+                    uiVM.setCurrentAndSelectedDate(
+                      DateTime(displayYear, i + 1, 1),
+                      '$displayYear-${(i + 1).toString().padLeft(2, '0')}-01',
+                    );
                     _carouselKey.currentState?.scrollToActive();
                     Navigator.pop(ctx);
                   },

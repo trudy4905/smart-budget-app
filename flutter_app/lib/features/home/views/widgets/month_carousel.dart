@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';
 
 class MonthCarousel extends StatefulWidget {
@@ -106,7 +105,7 @@ class MonthCarouselState extends State<MonthCarousel> {
                 '${m.year}년',
                 maxLines: 1,
                 overflow: TextOverflow.visible,
-                style: GoogleFonts.notoSansKr(
+                style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
                   color: AppColors.textHint,
@@ -149,7 +148,7 @@ class MonthCarouselState extends State<MonthCarousel> {
         child: Center(
           child: Text(
             '${m.month}월',
-            style: GoogleFonts.notoSansKr(
+            style: TextStyle(
               fontSize: 12,
               fontWeight: isActive ? FontWeight.w700 : FontWeight.w400,
               color: isActive ? AppColors.textMain : AppColors.textSub,

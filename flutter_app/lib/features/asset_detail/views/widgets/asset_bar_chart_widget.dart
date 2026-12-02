@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/features/asset_detail/models/monthly_asset_data.dart';
 import 'package:flutter_app/features/asset_detail/models/asset_view_mode.dart';
 
@@ -25,6 +24,8 @@ class _AssetBarChartWidgetState extends State<AssetBarChartWidget> {
   late final ScrollController _scrollController;
   final double _barChartHeight = 180.0;
   final double _barWidth = 42.0;
+  int? _lastYMax;
+  int? _lastDisplayedYear;
 
   @override
   void initState() {
@@ -37,7 +38,17 @@ class _AssetBarChartWidgetState extends State<AssetBarChartWidget> {
   }
 
   void _onScroll() {
-    if (mounted) {
+    if (!mounted || widget.dataList.isEmpty) return;
+    final screenWidth = MediaQuery.of(context).size.width;
+    const double yAxisWidth = 76.0;
+    final scrollAreaWidth = screenWidth - 16 - yAxisWidth;
+    final itemWidth = scrollAreaWidth / 4.2;
+
+    final nextYMax = _calculateYAxisMax(_getVisibleMaxAsset(itemWidth, scrollAreaWidth));
+    final nextYear = _getDisplayedYear(itemWidth, scrollAreaWidth);
+    if (nextYMax != _lastYMax || nextYear != _lastDisplayedYear) {
+      _lastYMax = nextYMax;
+      _lastDisplayedYear = nextYear;
       setState(() {});
     }
   }
@@ -163,7 +174,10 @@ class _AssetBarChartWidgetState extends State<AssetBarChartWidget> {
     final yMid = (yMax * 2) ~/ 3;
     final yLow = yMax ~/ 3;
 
-    final displayedYear = _getDisplayedYear(itemWidth, scrollAreaWidth).toString();
+    final displayedYearInt = _getDisplayedYear(itemWidth, scrollAreaWidth);
+    _lastYMax = yMax;
+    _lastDisplayedYear = displayedYearInt;
+    final displayedYear = displayedYearInt.toString();
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -178,7 +192,7 @@ class _AssetBarChartWidgetState extends State<AssetBarChartWidget> {
               children: [
                 Text(
                   displayedYear,
-                  style: GoogleFonts.notoSansKr(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: const Color(0xFF64748B),
@@ -311,7 +325,7 @@ class _AssetBarChartWidgetState extends State<AssetBarChartWidget> {
   Widget _buildYLabel(int amount) {
     return Text(
       _formatLeadingUnit(amount),
-      style: GoogleFonts.notoSansKr(
+      style: TextStyle(
         fontSize: 11,
         fontWeight: FontWeight.w600,
         color: const Color(0xFF94A3B8),
@@ -455,7 +469,7 @@ class _AssetBarChartWidgetState extends State<AssetBarChartWidget> {
         ),
         child: Text(
           item.label,
-          style: GoogleFonts.notoSansKr(
+          style: TextStyle(
             fontSize: 12,
             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
             color: isSelected ? Colors.white : const Color(0xFF64748B),

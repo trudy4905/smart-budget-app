@@ -1,6 +1,4 @@
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/core/models/transaction.dart';
 import 'package:flutter_app/core/models/account.dart';
 import 'package:flutter_app/core/utils/helpers.dart';
@@ -36,6 +34,7 @@ class CalendarGrid extends StatelessWidget {
     final prevMonthDays = DateTime(year, month, 0).day;
     final now = DateTime.now();
     final todayStr = '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+    final accountMap = {for (final a in accounts) a.id: a};
     const rows = 7;
     const dayHeaders = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -51,7 +50,7 @@ class CalendarGrid extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     alignment: Alignment.center,
                     child: Text(dayHeaders[i],
-                        style: GoogleFonts.notoSansKr(
+                        style: TextStyle(
                           fontSize: 12,
                           color: i == 0 ? const Color(0xFFD93025) : i == 6 ? const Color(0xFF1A73E8) : const Color(0xFF70757A),
                           fontWeight: FontWeight.w500,
@@ -114,7 +113,7 @@ class CalendarGrid extends StatelessWidget {
                     dayNum: dayNum, dateStr: dateStr,
                     isOtherMonth: isOtherMonth, isToday: isToday,
                     isSelected: isSelected, txs: txs,
-                    accounts: accounts,
+                    accountMap: accountMap,
                     getCategoryInfo: getCategoryInfo,
                     onTap: () {
                       onDateSelected(dateStr, isOtherMonth);
@@ -135,7 +134,7 @@ class _CalendarCell extends StatelessWidget {
   final String dateStr;
   final bool isOtherMonth, isToday, isSelected;
   final List<Transaction> txs;
-  final List<Account> accounts;
+  final Map<String, Account> accountMap;
   final CategoryInfo Function(String category) getCategoryInfo;
   final VoidCallback onTap;
 
@@ -143,7 +142,7 @@ class _CalendarCell extends StatelessWidget {
     required this.dayNum, required this.dateStr,
     required this.isOtherMonth, required this.isToday,
     required this.isSelected, required this.txs,
-    required this.accounts, required this.getCategoryInfo, required this.onTap,
+    required this.accountMap, required this.getCategoryInfo, required this.onTap,
   });
 
   @override
@@ -167,7 +166,7 @@ class _CalendarCell extends StatelessWidget {
               ),
               child: Center(
                 child: Text('$dayNum',
-                    style: GoogleFonts.notoSansKr(
+                    style: TextStyle(
                       fontSize: 11,
                       fontWeight: isToday || isSelected ? FontWeight.w700 : FontWeight.w500,
                       color: isToday ? AppColors.surface : (isOtherMonth ? const Color(0xFFD4D4D4) : const Color(0xFF3C4043)),
@@ -178,7 +177,7 @@ class _CalendarCell extends StatelessWidget {
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: _CellChips(txs: txs, accounts: accounts, getCategoryInfo: getCategoryInfo),
+                  child: _CellChips(txs: txs, accountMap: accountMap, getCategoryInfo: getCategoryInfo),
                 ),
               ),
           ],
@@ -190,9 +189,9 @@ class _CalendarCell extends StatelessWidget {
 
 class _CellChips extends StatelessWidget {
   final List<Transaction> txs;
-  final List<Account> accounts;
+  final Map<String, Account> accountMap;
   final CategoryInfo Function(String category) getCategoryInfo;
-  const _CellChips({required this.txs, required this.accounts, required this.getCategoryInfo});
+  const _CellChips({required this.txs, required this.accountMap, required this.getCategoryInfo});
 
   @override
   Widget build(BuildContext context) {
@@ -200,27 +199,27 @@ class _CellChips extends StatelessWidget {
       builder: (context, constraints) {
         int maxChips = (constraints.maxHeight / 16.0).floor();
         if (maxChips <= 0) return const SizedBox();
-        
+
         List<Transaction> visible;
         int overflow = 0;
-        
+
         if (txs.length > maxChips) {
-           visible = txs.take(maxChips > 1 ? maxChips - 1 : 1).toList();
-           overflow = txs.length - visible.length;
+          visible = txs.take(maxChips > 1 ? maxChips - 1 : 1).toList();
+          overflow = txs.length - visible.length;
         } else {
-           visible = txs;
+          visible = txs;
         }
 
         return Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            ...visible.map((t) => _Chip(tx: t, accounts: accounts, getCategoryInfo: getCategoryInfo)),
+            ...visible.map((t) => _Chip(tx: t, accountMap: accountMap, getCategoryInfo: getCategoryInfo)),
             if (overflow > 0)
               Container(
                 margin: const EdgeInsets.only(top: 1),
                 padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
                 decoration: BoxDecoration(color: AppColors.divider, borderRadius: BorderRadius.circular(3)),
-                child: Text('+$overflow', style: GoogleFonts.notoSansKr(fontSize: 8, color: AppColors.textSub)),
+                child: Text('+$overflow', style: const TextStyle(fontSize: 8, color: AppColors.textSub)),
               ),
           ],
         );
@@ -231,13 +230,13 @@ class _CellChips extends StatelessWidget {
 
 class _Chip extends StatelessWidget {
   final Transaction tx;
-  final List<Account> accounts;
+  final Map<String, Account> accountMap;
   final CategoryInfo Function(String category) getCategoryInfo;
-  const _Chip({required this.tx, required this.accounts, required this.getCategoryInfo});
+  const _Chip({required this.tx, required this.accountMap, required this.getCategoryInfo});
 
   @override
   Widget build(BuildContext context) {
-    final acc = accounts.firstWhereOrNull((a) => a.id == tx.accountId);
+    final acc = accountMap[tx.accountId];
     final isIncome = tx.type == 'income';
     final isCredit = acc != null && acc.isCredit;
     final isDebit = acc != null && acc.isDebit;
@@ -276,7 +275,7 @@ class _Chip extends StatelessWidget {
           const SizedBox(width: 2),
           Flexible(
             child: Text(text,
-                style: GoogleFonts.notoSansKr(fontSize: 8, color: chipColor, fontWeight: FontWeight.w600),
+                style: TextStyle(fontSize: 8, color: chipColor, fontWeight: FontWeight.w600),
                 overflow: TextOverflow.ellipsis, maxLines: 1),
           ),
         ],
