@@ -27,7 +27,16 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
   String _bank = '신한은행';
   final _nameCtrl = TextEditingController();
   final _balanceCtrl = TextEditingController();
+  final _paymentDayCtrl = TextEditingController(text: '25');
   int _paymentDay = 25;
+
+  static final List<DropdownMenuItem<int>> _dayDropdownItems = List.generate(
+    31,
+    (i) {
+      final d = i + 1;
+      return DropdownMenuItem(value: d, child: Text('$d일${d == 31 ? '(말일)' : ''}'));
+    },
+  );
   int _billingStartMonth = -1;
   int _billingStartDay = 1;
   int _billingEndMonth = -1;
@@ -51,6 +60,7 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
       _nameCtrl.text = acc.name;
       _balanceCtrl.text = formatNumber(acc.initialBalance);
       _paymentDay = acc.paymentDay ?? 25;
+      _paymentDayCtrl.text = '$_paymentDay';
       _billingStartMonth = acc.billingStartMonth ?? -1;
       _billingStartDay = acc.billingStartDay ?? 1;
       _billingEndMonth = acc.billingEndMonth ?? -1;
@@ -93,6 +103,7 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
   void dispose() {
     _nameCtrl.dispose();
     _balanceCtrl.dispose();
+    _paymentDayCtrl.dispose();
     super.dispose();
   }
 
@@ -117,7 +128,10 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
               children: [
                 GestureDetector(onTap: () => Navigator.pop(context), child: const Icon(Icons.close, color: AppColors.textMain)),
                 const SizedBox(width: 8),
-                Text('계좌/카드 추가', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textMain)),
+                Text(
+                  widget.editAccount != null ? '계좌/카드 수정' : '계좌/카드 추가',
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textMain),
+                ),
                 const Spacer(),
                 GestureDetector(
                   onTap: _save,
@@ -158,6 +172,7 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
             _BankSelectorRow(
               bankList: bankList,
               selectedBank: _bank,
+              isBank: _type == 'bank',
               onBankSelected: (b) => setState(() => _bank = b),
             ),
             const SizedBox(height: 14),
@@ -175,7 +190,7 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
               const SizedBox(height: 6),
               TextField(
                 controller: _balanceCtrl,
-                keyboardType: TextInputType.text,
+                keyboardType: TextInputType.number,
                 inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9\-]'))],
                 style: TextStyle(color: AppColors.textMain),
                 decoration: _inputDec('예: 1,500,000'),
@@ -202,10 +217,11 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
                   SizedBox(
                     width: 80,
                     child: TextField(
+                      controller: _paymentDayCtrl,
                       keyboardType: TextInputType.number,
-                      style: TextStyle(color: AppColors.textMain),
+                      style: const TextStyle(color: AppColors.textMain),
                       decoration: _inputDec('25'),
-                      onChanged: (v) => _paymentDay = int.tryParse(v) ?? 25,
+                      onChanged: (v) => _paymentDay = (int.tryParse(v) ?? 25).clamp(1, 31),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -308,9 +324,9 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
       child: DropdownButtonFormField<int>(
         value: val,
         dropdownColor: AppColors.surface,
-        style: TextStyle(color: AppColors.textMain, fontSize: 13),
+        style: const TextStyle(color: AppColors.textMain, fontSize: 13),
         decoration: _inputDec(''),
-        items: List.generate(31, (i) => i + 1).map((d) => DropdownMenuItem(value: d, child: Text('$d일${d == 31 ? '(말일)' : ''}'))).toList(),
+        items: _dayDropdownItems,
         onChanged: onChanged,
       ),
     );
@@ -414,11 +430,13 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
 class _BankSelectorRow extends StatelessWidget {
   final List<String> bankList;
   final String selectedBank;
+  final bool isBank;
   final ValueChanged<String> onBankSelected;
 
   const _BankSelectorRow({
     required this.bankList,
     required this.selectedBank,
+    required this.isBank,
     required this.onBankSelected,
   });
 
@@ -426,9 +444,11 @@ class _BankSelectorRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       height: 36,
-      child: ListView(
+      child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        children: bankList.map((b) {
+        itemCount: bankList.length,
+        itemBuilder: (context, index) {
+          final b = bankList[index];
           final isActive = selectedBank == b;
           return GestureDetector(
             onTap: () => onBankSelected(b),
@@ -444,32 +464,18 @@ class _BankSelectorRow extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  _buildLogo(b),
+                  Icon(
+                    isBank ? Icons.account_balance_rounded : Icons.credit_card_rounded,
+                    size: 13,
+                    color: isActive ? AppColors.primary : AppColors.textHint,
+                  ),
+                  const SizedBox(width: 5),
                   Text(b, style: TextStyle(fontSize: 11, color: isActive ? AppColors.primary : AppColors.textSub)),
                 ],
               ),
             ),
           );
-        }).toList(),
-      ),
-    );
-  }
-
-  Widget _buildLogo(String name) {
-    final url = AccountConstants.logoUrls[name];
-    if (url == null) return const SizedBox.shrink();
-
-    return Padding(
-      padding: const EdgeInsets.only(right: 6),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(6),
-        child: Image.network(
-          url,
-          width: 14,
-          height: 14,
-          fit: BoxFit.contain,
-          errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
-        ),
+        },
       ),
     );
   }

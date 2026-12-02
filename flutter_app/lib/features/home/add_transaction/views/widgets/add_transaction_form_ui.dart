@@ -122,7 +122,7 @@ class AddTransactionFormUiState extends State<AddTransactionFormUi> {
                 _label('금액'),
                 TextField(
                   controller: _amountCtrl,
-                  keyboardType: TextInputType.text,
+                  keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9\-]'))],
                   style: TextStyle(color: AppColors.textMain, fontSize: 20, fontWeight: FontWeight.w700),
                   decoration: _inputDecoration('0').copyWith(
@@ -238,24 +238,36 @@ class AddTransactionFormUiState extends State<AddTransactionFormUi> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Text('매달 고정 지출', style: TextStyle(fontSize: 13, color: AppColors.textMain)),
+                    Text(
+                      _type == 'income' ? '매달 고정 수입' : '매달 고정 지출',
+                      style: const TextStyle(fontSize: 13, color: AppColors.textMain),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 16),
                 _label('결제수단'),
-                DropdownButtonFormField<String>(
-                  value: _accountId,
-                  dropdownColor: AppColors.surface,
-                  style: TextStyle(color: AppColors.textMain),
-                  decoration: _inputDecoration('결제수단 선택'),
-                  items: [
-                    ...widget.accounts.where((a) => _type == 'income' ? a.isBank : true).map((a) {
+                Builder(builder: (context) {
+                  final availableAccounts = widget.accounts
+                      .where((a) => _type == 'income' ? a.isBank : true)
+                      .toList();
+                  final validAccountId = availableAccounts.any((a) => a.id == _accountId)
+                      ? _accountId
+                      : availableAccounts.firstOrNull?.id;
+                  if (validAccountId != _accountId) {
+                    _accountId = validAccountId;
+                  }
+                  return DropdownButtonFormField<String>(
+                    value: validAccountId,
+                    dropdownColor: AppColors.surface,
+                    style: const TextStyle(color: AppColors.textMain),
+                    decoration: _inputDecoration('결제수단 선택'),
+                    items: availableAccounts.map((a) {
                       final icon = a.isCredit ? '💳[신용]' : a.isDebit ? '💳[체크]' : '🏦';
                       return DropdownMenuItem(value: a.id, child: Text('$icon ${a.name}'));
-                    }),
-                  ],
-                  onChanged: (v) => setState(() => _accountId = v),
-                ),
+                    }).toList(),
+                    onChanged: (v) => setState(() => _accountId = v),
+                  );
+                }),
                 const SizedBox(height: 16),
                 _label('메모'),
                 TextField(
@@ -334,7 +346,12 @@ class AddTransactionFormUiState extends State<AddTransactionFormUi> {
       context: context,
       initialDate: init, firstDate: DateTime(2020), lastDate: DateTime(2030),
       builder: (ctx, child) => Theme(
-        data: ThemeData.dark().copyWith(colorScheme: const ColorScheme.dark(primary: AppColors.primary, surface: AppColors.surface)),
+        data: ThemeData.light().copyWith(
+          colorScheme: const ColorScheme.light(
+            primary: AppColors.primary,
+            surface: AppColors.surface,
+          ),
+        ),
         child: child!,
       ),
     );

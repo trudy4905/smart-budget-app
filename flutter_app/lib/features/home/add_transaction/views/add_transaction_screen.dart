@@ -29,7 +29,11 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
     final uiVM = context.read<UiViewModel>();
     final accountVM = context.read<AccountViewModel>();
     _initialDateStr = uiVM.selectedDateStr;
-    if (accountVM.accounts.isNotEmpty) _initialAccountId = accountVM.accounts.first.id;
+    if (widget.initialType == 'income') {
+      _initialAccountId = accountVM.accounts.where((a) => a.isBank).firstOrNull?.id;
+    } else if (accountVM.accounts.isNotEmpty) {
+      _initialAccountId = accountVM.accounts.first.id;
+    }
   }
 
   void _save(String type, int amount, String dateStr, String category, String accountId, String memo, bool isFixed) {
