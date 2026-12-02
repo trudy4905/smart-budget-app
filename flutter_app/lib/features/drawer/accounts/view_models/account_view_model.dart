@@ -51,7 +51,16 @@ class AccountViewModel extends ChangeNotifier {
   }
 
   void clearAccounts() {
-    accounts = _sampleAccounts();
+    accounts = [
+      Account(
+        id: 'acc_default_bank',
+        name: '기본 통장',
+        type: 'bank',
+        color: '#3B82F6',
+        initialBalance: 0,
+        bank: 'KB국민은행',
+      ),
+    ];
     _saveAccounts();
     notifyListeners();
   }

@@ -48,4 +48,10 @@ class CategoryViewModel extends ChangeNotifier {
     _storageService.saveCategories(categories);
     notifyListeners();
   }
+
+  void resetCategories() {
+    categories = [...kExpenseCategories, ...kIncomeCategories];
+    _storageService.saveCategories(categories);
+    notifyListeners();
+  }
 }

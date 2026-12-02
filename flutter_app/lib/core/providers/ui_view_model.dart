@@ -104,5 +104,33 @@ class UiViewModel extends ChangeNotifier {
     
     await _storageService.saveDashboardItemOrder(dashboardItemOrder);
   }
+
+  void resetUiState() {
+    final now = DateTime.now();
+    currentDate = DateTime(now.year, now.month, 1);
+    selectedDateStr = _formatDate(now);
+    selectedAccountIds = ['all'];
+    drawerFilter = 'all';
+    assetReferenceDate = now;
+    isAccountsExpanded = true;
+    isRecurringIncomeExpanded = true;
+    isRecurringExpenseExpanded = true;
+    isAssetVisible = true;
+    dashboardItemOrder = [
+      'income',
+      'expense',
+      'upcoming_income',
+      'upcoming_expense',
+      'expected_asset',
+      'recurring_expense',
+      'recurring_income',
+    ];
+    notifyListeners();
+    _storageService.saveDashboardItemOrder(dashboardItemOrder);
+    _storageService.saveBool('isAccountsExpanded', true);
+    _storageService.saveBool('isRecurringIncomeExpanded', true);
+    _storageService.saveBool('isRecurringExpenseExpanded', true);
+    _storageService.saveBool('isAssetVisible', true);
+  }
 }
 
