@@ -196,6 +196,38 @@ void main() {
       recVM.dispose();
     });
 
+    test('RecurringViewModel uses earliest recurring tx date so current month amount is reflected', () async {
+      final storage = FakeStorageService();
+      final accVM = AccountViewModel(storageService: storage);
+      final txVM = TransactionViewModel(storageService: storage);
+      final uiVM = UiViewModel(storageService: storage);
+      await accVM.init();
+
+      txVM.addRecurringTransactions(
+        type: 'expense',
+        amount: 55000,
+        startDateStr: '2026-12-03',
+        category: '식당',
+        accountId: 'acc_1',
+        months: 60,
+      );
+
+      final dashVM = DashboardViewModel(accVM, txVM, uiVM);
+      final recVM = RecurringViewModel(txVM, accVM, uiVM);
+      final dash = dashVM.getDashboardSummary(2026, 12);
+
+      final expenses = recVM.getNonCreditRecurringExpenses();
+      expect(expenses.length, 1);
+      expect(expenses.first.date, '2026-12-03');
+      expect(recVM.getTotalRecurringExpense(2026, 12, dash), 55000);
+      // 시작월 이전 달(2026-11)은 0원이어야 함
+      final prevDash = dashVM.getDashboardSummary(2026, 11);
+      expect(recVM.getTotalRecurringExpense(2026, 11, prevDash), 0);
+
+      recVM.dispose();
+      dashVM.dispose();
+    });
+
     test('AssetDetailViewModel invalidates cache when transactions change', () async {
       final storage = FakeStorageService();
       final accVM = AccountViewModel(storageService: storage);

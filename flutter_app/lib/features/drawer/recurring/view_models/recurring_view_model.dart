@@ -38,7 +38,10 @@ class RecurringViewModel extends ChangeNotifier {
         }
         final acc = _accVM.accounts.where((a) => a.id == t.accountId).firstOrNull;
         if (acc == null || !acc.isCredit) {
-          recurringMap[t.recurringId!] = t;
+          final existing = recurringMap[t.recurringId!];
+          if (existing == null || t.date.compareTo(existing.date) < 0) {
+            recurringMap[t.recurringId!] = t;
+          }
         }
       }
     }
@@ -86,7 +89,10 @@ class RecurringViewModel extends ChangeNotifier {
     for (final t in _txVM.transactions) {
       if (t.isRecurring && t.recurringId != null && t.type == 'income') {
         if (!_uiVM.selectedAccountIds.contains('all') && !_uiVM.selectedAccountIds.contains(t.accountId)) continue;
-        recurringMap[t.recurringId!] = t;
+        final existing = recurringMap[t.recurringId!];
+        if (existing == null || t.date.compareTo(existing.date) < 0) {
+          recurringMap[t.recurringId!] = t;
+        }
       }
     }
     return recurringMap.values.toList();
