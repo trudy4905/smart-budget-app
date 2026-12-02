@@ -87737,7 +87737,7 @@ s.b.J(r)
 s.c.J(r)
 s.dK()},
 aeO(){this.a8()},
-Ka(){var s,r,q,p,o,n,m=A.w(t.N,t.uj)
+Ka(){var s,r,q,p,o,n,m,l,k,j=A.w(t.N,t.uj)
 for(s=J.at(this.a.b),r=this.b,q=this.c;s.u();){p=s.gL()
 if(p.x&&p.y!=null&&p.d==="expense"){if(!B.b.n(q.d,"all")&&!B.b.n(q.d,p.c))continue
 o=A.pt(J.ez(r.b,new A.aj_(p)))
@@ -87745,7 +87745,13 @@ if(o!=null)n=!(o.b==="card"&&o.r==="credit")
 else n=!0
 if(n){n=p.y
 n.toString
-m.p(0,n,p)}}}s=m.gbL()
+m=j.i(0,n)
+if(m!=null){l=p.b
+k=m.b
+if(l===k)l=0
+else l=l<k?-1:1
+l=l<0}else l=!0
+if(l)j.p(0,n,p)}}}s=j.gbL()
 return A.a0(s,!0,A.j(s).h("u.E"))},
 JY(){var s=J.ez(this.b.b,new A.aiZ(this))
 return A.a0(s,!0,s.$ti.h("u.E"))},
@@ -87766,12 +87772,18 @@ if(m)q+=i?0:o.e}for(s=b.length,r=a1.z,m=r.length,l=a1.x,g=l.length,p=0;p<s;++p){
 for(e=0;e<g;++e){d=l[e]
 if(d.a.a===f.a)q+=d.e}for(e=0;e<m;++e){d=r[e]
 if(d.a.a===f.a)q+=d.e}}return q},
-Kg(){var s,r,q,p,o=A.w(t.N,t.uj)
+Kg(){var s,r,q,p,o,n,m,l=A.w(t.N,t.uj)
 for(s=J.at(this.a.b),r=this.c;s.u();){q=s.gL()
 if(q.x&&q.y!=null&&q.d==="income"){if(!B.b.n(r.d,"all")&&!B.b.n(r.d,q.c))continue
 p=q.y
 p.toString
-o.p(0,p,q)}}s=o.gbL()
+o=l.i(0,p)
+if(o!=null){n=q.b
+m=o.b
+if(n===m)n=0
+else n=n<m?-1:1
+n=n<0}else n=!0
+if(n)l.p(0,p,q)}}s=l.gbL()
 return A.a0(s,!0,A.j(s).h("u.E"))},
 ZM(){return B.b.hT(this.Kg(),0,new A.aj1())}}
 A.aj_.prototype={
