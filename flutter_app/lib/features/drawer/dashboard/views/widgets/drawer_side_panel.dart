@@ -1,5 +1,4 @@
-﻿import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_app/features/drawer/dashboard/models/dashboard_summary.dart';
 import 'package:flutter_app/core/utils/helpers.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';
@@ -69,11 +68,11 @@ class DrawerSidePanel extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             width: double.infinity,
             decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: AppColors.divider))),
-            child: Text(title, style: GoogleFonts.notoSansKr(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.textMain)),
+            child: Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.textMain)),
           ),
           Expanded(
             child: children.isEmpty
-                ? Center(child: Text('내역 없음', style: GoogleFonts.notoSansKr(color: AppColors.textHint)))
+                ? Center(child: Text('내역 없음', style: TextStyle(color: AppColors.textHint)))
                 : ListView(
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     children: children,
@@ -98,19 +97,19 @@ class DrawerSidePanel extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(formattedDate, style: GoogleFonts.notoSansKr(fontSize: 11, color: AppColors.textHint)),
+          Text(formattedDate, style: TextStyle(fontSize: 11, color: AppColors.textHint)),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: GoogleFonts.notoSansKr(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF334155))),
+                Text(title, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF334155))),
                 if (memo.isNotEmpty)
-                  Text(memo, style: GoogleFonts.notoSansKr(fontSize: 10, color: AppColors.textHint)),
+                  Text(memo, style: TextStyle(fontSize: 10, color: AppColors.textHint)),
               ],
             ),
           ),
-          Text(amount != null ? formatNumber(amount) : '', style: GoogleFonts.notoSansKr(fontSize: 12, fontWeight: FontWeight.w700, color: amountColor)),
+          Text(amount != null ? formatNumber(amount) : '', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: amountColor)),
         ],
       ),
     );

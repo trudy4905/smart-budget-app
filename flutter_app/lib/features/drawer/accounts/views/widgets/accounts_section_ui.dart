@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/core/models/account.dart';
 import 'package:flutter_app/core/utils/helpers.dart';
 import 'package:flutter_app/features/drawer/accounts/views/widgets/account_list_item.dart';
@@ -141,9 +140,9 @@ class AccountsSectionUI extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
               child: Row(
                 children: [
-                  Text('등록 계좌/카드', style: GoogleFonts.notoSansKr(fontSize: 14, color: AppColors.textMain, fontWeight: FontWeight.w700)),
+                  Text('등록 계좌/카드', style: TextStyle(fontSize: 14, color: AppColors.textMain, fontWeight: FontWeight.w700)),
                   const SizedBox(width: 4),
-                  Text('($totalAccountsCount)', style: GoogleFonts.notoSansKr(fontSize: 14, color: AppColors.textSub, fontWeight: FontWeight.w600)),
+                  Text('($totalAccountsCount)', style: TextStyle(fontSize: 14, color: AppColors.textSub, fontWeight: FontWeight.w600)),
                   const Spacer(),
                   GestureDetector(
                     onTap: onAddClick,
@@ -160,7 +159,7 @@ class AccountsSectionUI extends StatelessWidget {
                           const SizedBox(width: 4),
                           Text(
                             '추가',
-                            style: GoogleFonts.notoSansKr(
+                            style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color: AppColors.textSub,
@@ -206,7 +205,7 @@ class AccountsSectionUI extends StatelessWidget {
                               const SizedBox(width: 8, child: Divider(color: AppColors.divider, thickness: 1)),
                               Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                                child: Text('미연결 계좌/카드 (${unlinked.length})', style: GoogleFonts.notoSansKr(fontSize: 11, color: AppColors.textHint, fontWeight: FontWeight.w600)),
+                                child: Text('미연결 계좌/카드 (${unlinked.length})', style: TextStyle(fontSize: 11, color: AppColors.textHint, fontWeight: FontWeight.w600)),
                               ),
                               const Expanded(child: Divider(color: AppColors.divider, thickness: 1)),
                             ],

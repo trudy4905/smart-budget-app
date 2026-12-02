@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/core/utils/helpers.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';
 
@@ -57,7 +56,7 @@ class RecurringItemWidget extends StatelessWidget {
                     Flexible(
                       child: Text(
                         title,
-                        style: GoogleFonts.notoSansKr(
+                        style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: AppColors.textMain,
@@ -74,7 +73,7 @@ class RecurringItemWidget extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  style: GoogleFonts.notoSansKr(fontSize: 11, color: AppColors.textHint),
+                  style: TextStyle(fontSize: 11, color: AppColors.textHint),
                 ),
               ],
             ),
@@ -82,7 +81,7 @@ class RecurringItemWidget extends StatelessWidget {
           if (amount != null) ...[
             Text(
               '${formatNumber(amount!)}원',
-              style: GoogleFonts.notoSansKr(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: AppColors.textMain,
@@ -110,7 +109,7 @@ class RecurringItemWidget extends StatelessWidget {
                       const SizedBox(width: 8),
                       Text(
                         '삭제',
-                        style: GoogleFonts.notoSansKr(
+                        style: TextStyle(
                           fontSize: 13,
                           color: AppColors.expense,
                           fontWeight: FontWeight.w600,

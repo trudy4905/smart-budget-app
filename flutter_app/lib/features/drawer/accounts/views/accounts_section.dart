@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_app/features/drawer/dashboard/view_models/dashboard_view_model.dart';
 import 'package:flutter_app/core/providers/ui_view_model.dart';
@@ -31,10 +30,10 @@ class AccountsSection extends StatelessWidget {
           context: context,
           builder: (_) => AlertDialog(
             backgroundColor: AppColors.surface,
-            title: Text('삭제 불가', style: GoogleFonts.notoSansKr(color: AppColors.expense, fontWeight: FontWeight.w700)),
-            content: Text('최소 한 개의 은행 통장이 필요합니다. 카드를 연결하거나 현금 흐름을 관리하기 위해 삭제할 수 없습니다.', style: GoogleFonts.notoSansKr(color: AppColors.textMain)),
+            title: Text('삭제 불가', style: TextStyle(color: AppColors.expense, fontWeight: FontWeight.w700)),
+            content: Text('최소 한 개의 은행 통장이 필요합니다. 카드를 연결하거나 현금 흐름을 관리하기 위해 삭제할 수 없습니다.', style: TextStyle(color: AppColors.textMain)),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(context), child: Text('확인', style: GoogleFonts.notoSansKr(color: AppColors.primary))),
+              TextButton(onPressed: () => Navigator.pop(context), child: Text('확인', style: TextStyle(color: AppColors.primary))),
             ],
           ),
         );
@@ -46,10 +45,10 @@ class AccountsSection extends StatelessWidget {
       context: context,
       builder: (_) => AlertDialog(
         backgroundColor: AppColors.surface,
-        title: Text('계좌 삭제', style: GoogleFonts.notoSansKr(color: AppColors.textMain)),
-        content: Text('${acc.name}을(를) 삭제하시겠습니까?', style: GoogleFonts.notoSansKr(color: AppColors.textSub)),
+        title: Text('계좌 삭제', style: TextStyle(color: AppColors.textMain)),
+        content: Text('${acc.name}을(를) 삭제하시겠습니까?', style: TextStyle(color: AppColors.textSub)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: Text('취소', style: GoogleFonts.notoSansKr(color: AppColors.textHint))),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text('취소', style: TextStyle(color: AppColors.textHint))),
           TextButton(
             onPressed: () {
               accountVM.deleteAccount(acc.id);
@@ -61,7 +60,7 @@ class AccountsSection extends StatelessWidget {
               }
               Navigator.pop(context);
             },
-            child: Text('삭제', style: GoogleFonts.notoSansKr(color: AppColors.expense)),
+            child: Text('삭제', style: TextStyle(color: AppColors.expense)),
           ),
         ],
       ),

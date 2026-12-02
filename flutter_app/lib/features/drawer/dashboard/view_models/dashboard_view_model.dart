@@ -14,6 +14,8 @@ class DashboardViewModel extends ChangeNotifier {
 
   Map<String, List<Transaction>>? _txByDateCache;
   final Map<String, List<Transaction>> _cardBillEventsCache = {};
+  final Map<String, DashboardSummary> _summaryCache = {};
+  final Map<String, int> _bankBalanceCache = {};
 
   DashboardViewModel(this.accountVM, this.transactionVM, this.uiVM) {
     accountVM.addListener(_onChanged);
@@ -32,6 +34,8 @@ class DashboardViewModel extends ChangeNotifier {
   void _onChanged() {
     _txByDateCache = null;
     _cardBillEventsCache.clear();
+    _summaryCache.clear();
+    _bankBalanceCache.clear();
     notifyListeners();
   }
 
@@ -223,6 +227,10 @@ class DashboardViewModel extends ChangeNotifier {
   //   오늘 이전/이후로 '완료'와 '예정'을 나눈다.
   // -------------------------------------------------------------
   DashboardSummary getDashboardSummary(int year, int month) {
+    final cacheKey = '${year}_$month';
+    final cached = _summaryCache[cacheKey];
+    if (cached != null) return cached;
+
     final today = _todayOnly;
 
     int receivedIncome = 0;
@@ -292,7 +300,7 @@ class DashboardViewModel extends ChangeNotifier {
       }
     }
 
-    return DashboardSummary(
+    final result = DashboardSummary(
       alreadyReceivedIncome: receivedIncome,
       alreadyReceivedIncomeList: receivedIncomeList,
       upcomingIncomeList: upIncome,
@@ -306,6 +314,8 @@ class DashboardViewModel extends ChangeNotifier {
       upcomingCardPayments: upCard,
       ongoingCardAccumulations: ongoingCard,
     );
+    _summaryCache[cacheKey] = result;
+    return result;
   }
 
   int getExpectedNetAssetAtEnd(int year, int month) {
@@ -360,6 +370,10 @@ class DashboardViewModel extends ChangeNotifier {
   int getBankAccountBalance(String bankAccountId, {DateTime? upToDate}) {
     final now = upToDate ?? assetReferenceDate;
     final todayStr = _ymd(now);
+    final cacheKey = '${bankAccountId}_$todayStr';
+    final cached = _bankBalanceCache[cacheKey];
+    if (cached != null) return cached;
+
     final nowOnly = DateTime(now.year, now.month, now.day);
 
     final accountMap = {for (final a in accounts) a.id: a};
@@ -392,6 +406,7 @@ class DashboardViewModel extends ChangeNotifier {
         if (t.type == 'expense') bal -= t.amount;
       }
     }
+    _bankBalanceCache[cacheKey] = bal;
     return bal;
   }
 }

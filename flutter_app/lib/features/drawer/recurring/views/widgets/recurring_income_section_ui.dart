@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/core/models/transaction.dart';
 import 'package:flutter_app/core/models/category_info.dart';
 import 'package:flutter_app/core/utils/helpers.dart';
@@ -34,16 +33,16 @@ class RecurringIncomeSectionUI extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
           '고정 수입 삭제',
-          style: GoogleFonts.notoSansKr(fontWeight: FontWeight.w700, color: AppColors.expense),
+          style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.expense),
         ),
         content: Text(
           '모든 일정에서 고정 항목이 삭제됩니다.',
-          style: GoogleFonts.notoSansKr(color: AppColors.textSub),
+          style: TextStyle(color: AppColors.textSub),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('취소', style: GoogleFonts.notoSansKr(color: AppColors.textHint)),
+            child: Text('취소', style: TextStyle(color: AppColors.textHint)),
           ),
           TextButton(
             onPressed: () {
@@ -52,7 +51,7 @@ class RecurringIncomeSectionUI extends StatelessWidget {
             },
             child: Text(
               '삭제',
-              style: GoogleFonts.notoSansKr(color: AppColors.expense, fontWeight: FontWeight.w700),
+              style: TextStyle(color: AppColors.expense, fontWeight: FontWeight.w700),
             ),
           ),
         ],
@@ -78,12 +77,12 @@ class RecurringIncomeSectionUI extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   '고정 수입 (${recurringTxs.length})',
-                  style: GoogleFonts.notoSansKr(fontSize: 14, color: AppColors.textMain, fontWeight: FontWeight.w700),
+                  style: TextStyle(fontSize: 14, color: AppColors.textMain, fontWeight: FontWeight.w700),
                 ),
                 const Spacer(),
                 Text(
                   formatNumber(totalIncome),
-                  style: GoogleFonts.notoSansKr(fontSize: 14, color: AppColors.textMain, fontWeight: FontWeight.w700),
+                  style: TextStyle(fontSize: 14, color: AppColors.textMain, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(width: 8),
                 Icon(
@@ -102,7 +101,7 @@ class RecurringIncomeSectionUI extends StatelessWidget {
               if (recurringTxs.isEmpty)
                 Padding(
                   padding: const EdgeInsets.only(left: 24, top: 4, bottom: 12),
-                  child: Text('내역 없음', style: GoogleFonts.notoSansKr(fontSize: 12, color: AppColors.textHint)),
+                  child: Text('내역 없음', style: TextStyle(fontSize: 12, color: AppColors.textHint)),
                 ),
               ...recurringTxs.asMap().entries.map((e) {
                 final tx = e.value;

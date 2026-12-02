@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/core/utils/helpers.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';
 
@@ -39,7 +38,7 @@ class ExpectedAssetCardUi extends StatelessWidget {
           const SizedBox(width: 8),
           Text(
             '$month월 예상 자산',
-            style: GoogleFonts.notoSansKr(
+            style: TextStyle(
               fontSize: 14,
               color: AppColors.textMain,
               fontWeight: FontWeight.w600,
@@ -51,7 +50,7 @@ class ExpectedAssetCardUi extends StatelessWidget {
             children: [
               Text(
                 '${formatNumber(expectedBalance)}원',
-                style: GoogleFonts.notoSansKr(
+                style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                   color: const Color(0xFF059669),
@@ -59,7 +58,7 @@ class ExpectedAssetCardUi extends StatelessWidget {
               ),
               Text(
                 '${remainingBalance > 0 ? '+' : ''}${formatNumber(remainingBalance)}원',
-                style: GoogleFonts.notoSansKr(
+                style: TextStyle(
                   fontSize: 11,
                   color: const Color(0xFF059669),
                 ),

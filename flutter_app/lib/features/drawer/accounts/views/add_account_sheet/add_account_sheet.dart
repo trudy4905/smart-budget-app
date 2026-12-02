@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_app/features/drawer/accounts/view_models/account_view_model.dart';
 import 'package:flutter_app/core/models/account.dart';
@@ -30,7 +29,7 @@ class AddAccountSheet extends StatelessWidget {
           SnackBar(
             content: Text(
               editAccount != null ? '${acc.name}이(가) 수정되었습니다' : '${acc.name}이(가) 추가되었습니다',
-              style: GoogleFonts.notoSansKr(),
+              style: TextStyle(),
             ),
             backgroundColor: const Color(0xFF059669),
           ),

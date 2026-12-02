@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/core/models/account.dart';
 import 'package:flutter_app/core/utils/helpers.dart';
 import 'package:flutter_app/features/drawer/accounts/views/add_account_sheet/constants/account_constants.dart';
@@ -118,11 +117,11 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
               children: [
                 GestureDetector(onTap: () => Navigator.pop(context), child: const Icon(Icons.close, color: AppColors.textMain)),
                 const SizedBox(width: 8),
-                Text('계좌/카드 추가', style: GoogleFonts.notoSansKr(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textMain)),
+                Text('계좌/카드 추가', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textMain)),
                 const Spacer(),
                 GestureDetector(
                   onTap: _save,
-                  child: Text('저장', style: GoogleFonts.notoSansKr(color: AppColors.primary, fontWeight: FontWeight.w700, fontSize: 16)),
+                  child: Text('저장', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700, fontSize: 16)),
                 ),
               ],
             ),
@@ -154,7 +153,7 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
             ),
             const SizedBox(height: 14),
             // Bank/card selection
-            Text(_type == 'bank' ? '은행' : '카드사', style: GoogleFonts.notoSansKr(fontSize: 11, color: AppColors.textSub)),
+            Text(_type == 'bank' ? '은행' : '카드사', style: TextStyle(fontSize: 11, color: AppColors.textSub)),
             const SizedBox(height: 6),
             _BankSelectorRow(
               bankList: bankList,
@@ -163,22 +162,22 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
             ),
             const SizedBox(height: 14),
             // Name
-            Text('별칭', style: GoogleFonts.notoSansKr(fontSize: 11, color: AppColors.textSub)),
+            Text('별칭', style: TextStyle(fontSize: 11, color: AppColors.textSub)),
             const SizedBox(height: 6),
             TextField(
               controller: _nameCtrl,
-              style: GoogleFonts.notoSansKr(color: AppColors.textMain),
+              style: TextStyle(color: AppColors.textMain),
               decoration: _inputDec(_type == 'bank' ? '예: 주거래 통장' : '예: 신한 쏠 신용카드'),
             ),
             if (_type == 'bank') ...[
               const SizedBox(height: 14),
-              Text('초기 잔액', style: GoogleFonts.notoSansKr(fontSize: 11, color: AppColors.textSub)),
+              Text('초기 잔액', style: TextStyle(fontSize: 11, color: AppColors.textSub)),
               const SizedBox(height: 6),
               TextField(
                 controller: _balanceCtrl,
                 keyboardType: TextInputType.text,
                 inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9\-]'))],
-                style: GoogleFonts.notoSansKr(color: AppColors.textMain),
+                style: TextStyle(color: AppColors.textMain),
                 decoration: _inputDec('예: 1,500,000'),
                 onChanged: (value) {
                   String text = value.replaceAll(',', '');
@@ -196,7 +195,7 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
             ],
             if (_type == 'credit') ...[
               const SizedBox(height: 14),
-              Text('결제일', style: GoogleFonts.notoSansKr(fontSize: 11, color: AppColors.textSub)),
+              Text('결제일', style: TextStyle(fontSize: 11, color: AppColors.textSub)),
               const SizedBox(height: 6),
               Row(
                 children: [
@@ -204,13 +203,13 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
                     width: 80,
                     child: TextField(
                       keyboardType: TextInputType.number,
-                      style: GoogleFonts.notoSansKr(color: AppColors.textMain),
+                      style: TextStyle(color: AppColors.textMain),
                       decoration: _inputDec('25'),
                       onChanged: (v) => _paymentDay = int.tryParse(v) ?? 25,
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Text('일', style: GoogleFonts.notoSansKr(color: AppColors.textMain)),
+                  Text('일', style: TextStyle(color: AppColors.textMain)),
                   const Spacer(),
                   GestureDetector(
                     onTap: () {
@@ -224,13 +223,13 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
                         color: AppColors.primary.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: Text('합산일 자동입력', style: GoogleFonts.notoSansKr(fontSize: 11, color: AppColors.primary, fontWeight: FontWeight.w600)),
+                      child: Text('합산일 자동입력', style: TextStyle(fontSize: 11, color: AppColors.primary, fontWeight: FontWeight.w600)),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 14),
-              Text('합산 시작일', style: GoogleFonts.notoSansKr(fontSize: 11, color: AppColors.textSub)),
+              Text('합산 시작일', style: TextStyle(fontSize: 11, color: AppColors.textSub)),
               const SizedBox(height: 6),
               Row(
                 children: [
@@ -240,7 +239,7 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
                 ],
               ),
               const SizedBox(height: 10),
-              Text('합산 종료일', style: GoogleFonts.notoSansKr(fontSize: 11, color: AppColors.textSub)),
+              Text('합산 종료일', style: TextStyle(fontSize: 11, color: AppColors.textSub)),
               const SizedBox(height: 6),
               Row(
                 children: [
@@ -252,20 +251,20 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
             ],
             if (_type == 'credit' || _type == 'debit') ...[
               const SizedBox(height: 14),
-              Text(_type == 'debit' ? '연결 통장' : '결제 출금 통장', style: GoogleFonts.notoSansKr(fontSize: 11, color: AppColors.textSub)),
+              Text(_type == 'debit' ? '연결 통장' : '결제 출금 통장', style: TextStyle(fontSize: 11, color: AppColors.textSub)),
               const SizedBox(height: 6),
               if (widget.bankAccounts.isEmpty)
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(color: const Color(0xFFF8FAFC), borderRadius: BorderRadius.circular(12)),
-                  child: Text('등록된 통장 목록이 없습니다. 먼저 통장을 추가해주세요.', style: GoogleFonts.notoSansKr(fontSize: 13, color: AppColors.textHint)),
+                  child: Text('등록된 통장 목록이 없습니다. 먼저 통장을 추가해주세요.', style: TextStyle(fontSize: 13, color: AppColors.textHint)),
                 )
               else
                 DropdownButtonFormField<String>(
                   value: validLinkedBankId,
                   dropdownColor: AppColors.surface,
-                  style: GoogleFonts.notoSansKr(color: AppColors.textMain),
+                  style: TextStyle(color: AppColors.textMain),
                   decoration: _inputDec('통장을 선택해주세요'),
                   items: [
                     ...widget.bankAccounts.map((a) => DropdownMenuItem(value: a.id, child: Text(a.name))),
@@ -274,7 +273,7 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
                 ),
             ],
             const SizedBox(height: 14),
-            Text('테마 색상', style: GoogleFonts.notoSansKr(fontSize: 11, color: AppColors.textSub)),
+            Text('테마 색상', style: TextStyle(fontSize: 11, color: AppColors.textSub)),
             const SizedBox(height: 8),
             _ColorSelectorRow(
               selectedColor: _color,
@@ -292,7 +291,7 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
       child: DropdownButtonFormField<int>(
         value: val,
         dropdownColor: AppColors.surface,
-        style: GoogleFonts.notoSansKr(color: AppColors.textMain, fontSize: 13),
+        style: TextStyle(color: AppColors.textMain, fontSize: 13),
         decoration: _inputDec(''),
         items: const [
           DropdownMenuItem(value: -2, child: Text('전전월')),
@@ -309,7 +308,7 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
       child: DropdownButtonFormField<int>(
         value: val,
         dropdownColor: AppColors.surface,
-        style: GoogleFonts.notoSansKr(color: AppColors.textMain, fontSize: 13),
+        style: TextStyle(color: AppColors.textMain, fontSize: 13),
         decoration: _inputDec(''),
         items: List.generate(31, (i) => i + 1).map((d) => DropdownMenuItem(value: d, child: Text('$d일${d == 31 ? '(말일)' : ''}'))).toList(),
         onChanged: onChanged,
@@ -320,7 +319,7 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
 
   InputDecoration _inputDec(String hint) => InputDecoration(
         hintText: hint,
-        hintStyle: GoogleFonts.notoSansKr(color: AppColors.textHint),
+        hintStyle: TextStyle(color: AppColors.textHint),
         filled: true,
         fillColor: AppColors.surface,
         border: OutlineInputBorder(
@@ -367,7 +366,7 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
     
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('$_bank 결제일($_paymentDay일) 기준 이용기간이 자동 설정되었습니다.', style: GoogleFonts.notoSansKr()),
+        content: Text('$_bank 결제일($_paymentDay일) 기준 이용기간이 자동 설정되었습니다.', style: TextStyle()),
         backgroundColor: AppColors.primary,
         duration: const Duration(seconds: 2),
       ),
@@ -377,7 +376,7 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
   void _save() {
     final name = _nameCtrl.text.trim();
     if (name.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('별칭을 입력해주세요', style: GoogleFonts.notoSansKr())));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('별칭을 입력해주세요', style: TextStyle())));
       return;
     }
 
@@ -388,7 +387,7 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
     }
 
     if ((_type == 'credit' || _type == 'debit') && finalLinkedId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('연결할 통장을 선택해주세요', style: GoogleFonts.notoSansKr())));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('연결할 통장을 선택해주세요', style: TextStyle())));
       return;
     }
 
@@ -446,7 +445,7 @@ class _BankSelectorRow extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   _buildLogo(b),
-                  Text(b, style: GoogleFonts.notoSansKr(fontSize: 11, color: isActive ? AppColors.primary : AppColors.textSub)),
+                  Text(b, style: TextStyle(fontSize: 11, color: isActive ? AppColors.primary : AppColors.textSub)),
                 ],
               ),
             ),

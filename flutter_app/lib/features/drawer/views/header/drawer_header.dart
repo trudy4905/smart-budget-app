@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';
 
 class DrawerHeaderWidget extends StatelessWidget {
@@ -29,7 +28,7 @@ class DrawerHeaderWidget extends StatelessWidget {
           const SizedBox(width: 12),
           Text(
             'Smart Budget',
-            style: GoogleFonts.notoSansKr(
+            style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
               color: AppColors.textMain,

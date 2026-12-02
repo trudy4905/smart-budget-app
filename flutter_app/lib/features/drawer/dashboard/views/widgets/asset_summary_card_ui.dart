@@ -1,6 +1,5 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/core/utils/helpers.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';
 
@@ -60,7 +59,7 @@ class AssetSummaryCardUI extends StatelessWidget {
                   children: [
                     Text(
                       '내 자산 현황',
-                      style: GoogleFonts.notoSansKr(
+                      style: TextStyle(
                         fontSize: 14,
                         color: AppColors.textMain,
                         fontWeight: FontWeight.w700,
@@ -117,7 +116,7 @@ class AssetSummaryCardUI extends StatelessWidget {
                       children: [
                         Text(
                           '${assetReferenceDate.year.toString().substring(2)}년 ${assetReferenceDate.month}월 ${assetReferenceDate.day}일',
-                          style: GoogleFonts.notoSansKr(
+                          style: TextStyle(
                             fontSize: 11,
                             color: AppColors.textSub,
                             fontWeight: FontWeight.w600,
@@ -143,7 +142,7 @@ class AssetSummaryCardUI extends StatelessWidget {
                   ),
                   child: Text(
                     '${formatNumber(totalAssets)}원',
-                    style: GoogleFonts.notoSansKr(
+                    style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.w700,
                       color: AppColors.textMain,

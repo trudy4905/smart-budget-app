@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/core/utils/helpers.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';
 
@@ -31,7 +30,7 @@ class CashFlowHeaderWidget extends StatelessWidget {
         ),
         Text(
           '${drawerCashFlowDate.month}월 현금 흐름',
-          style: GoogleFonts.notoSansKr(
+          style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w700,
             color: AppColors.textMain,
@@ -97,7 +96,7 @@ class CashFlowRowWidget extends StatelessWidget {
             ],
             Text(
               title,
-              style: GoogleFonts.notoSansKr(
+              style: TextStyle(
                 fontSize: 13,
                 color: const Color(0xFF334155),
                 fontWeight: FontWeight.w600,
@@ -106,7 +105,7 @@ class CashFlowRowWidget extends StatelessWidget {
             const Spacer(),
             Text(
               '${formatNumber(amount)}원',
-              style: GoogleFonts.notoSansKr(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: AppColors.textMain,

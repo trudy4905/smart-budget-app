@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/core/utils/helpers.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';
 
@@ -104,7 +103,7 @@ class AccountListItem extends StatelessWidget {
                                 Flexible(
                                   child: Text(
                                     label,
-                                    style: GoogleFonts.notoSansKr(
+                                    style: TextStyle(
                                       fontSize: 13,
                                       color: isChecked ? AppColors.textMain : AppColors.textSub,
                                       fontWeight: isChecked ? FontWeight.w600 : FontWeight.w400,
@@ -116,7 +115,7 @@ class AccountListItem extends StatelessWidget {
                             ),
                           ),
                           if (rightTopText != null)
-                            Text(rightTopText!, style: GoogleFonts.notoSansKr(fontSize: 10, color: AppColors.textSub)),
+                            Text(rightTopText!, style: TextStyle(fontSize: 10, color: AppColors.textSub)),
                         ],
                       ),
                       const SizedBox(height: 2),
@@ -129,16 +128,16 @@ class AccountListItem extends StatelessWidget {
                                 if (badgeText != null)
                                   Padding(
                                     padding: const EdgeInsets.only(right: 4),
-                                    child: Text('[$badgeText]', style: GoogleFonts.notoSansKr(fontSize: 10, color: AppColors.textHint)),
+                                    child: Text('[$badgeText]', style: TextStyle(fontSize: 10, color: AppColors.textHint)),
                                   ),
                                 Expanded(
-                                  child: Text(subLabel, style: GoogleFonts.notoSansKr(fontSize: 10, color: AppColors.textHint), overflow: TextOverflow.ellipsis),
+                                  child: Text(subLabel, style: TextStyle(fontSize: 10, color: AppColors.textHint), overflow: TextOverflow.ellipsis),
                                 ),
                               ],
                             ),
                           ),
                           if (rightBottomText != null)
-                            Text(rightBottomText!, style: GoogleFonts.notoSansKr(fontSize: 10, color: AppColors.textMain, fontWeight: FontWeight.w600)),
+                            Text(rightBottomText!, style: TextStyle(fontSize: 10, color: AppColors.textMain, fontWeight: FontWeight.w600)),
                         ],
                       ),
                     ],
@@ -149,7 +148,7 @@ class AccountListItem extends StatelessWidget {
                     padding: const EdgeInsets.only(left: 8),
                     child: Text(
                       amount! >= 0 ? '₩${formatNumber(amount!)}' : '-₩${formatNumber(amount!.abs())}',
-                      style: GoogleFonts.notoSansKr(
+                      style: TextStyle(
                         fontSize: 11, fontWeight: FontWeight.w600,
                         color: amount! >= 0 ? const Color(0xFF059669) : AppColors.expense,
                       ),
@@ -162,8 +161,8 @@ class AccountListItem extends StatelessWidget {
                     color: AppColors.surface,
                     onSelected: onAction,
                     itemBuilder: (ctx) => popupMenuItems ?? [
-                      PopupMenuItem(value: 'edit', child: Text('수정', style: GoogleFonts.notoSansKr(fontSize: 13, color: AppColors.textMain))),
-                      PopupMenuItem(value: 'delete', child: Text('삭제', style: GoogleFonts.notoSansKr(fontSize: 13, color: AppColors.expense))),
+                      PopupMenuItem(value: 'edit', child: Text('수정', style: TextStyle(fontSize: 13, color: AppColors.textMain))),
+                      PopupMenuItem(value: 'delete', child: Text('삭제', style: TextStyle(fontSize: 13, color: AppColors.expense))),
                     ],
                   ),
               ],
