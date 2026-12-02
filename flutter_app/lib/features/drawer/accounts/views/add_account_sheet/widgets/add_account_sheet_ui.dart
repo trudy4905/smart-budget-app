@@ -190,10 +190,26 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
               const SizedBox(height: 6),
               TextField(
                 controller: _balanceCtrl,
-                keyboardType: TextInputType.number,
+                keyboardType: const TextInputType.numberWithOptions(signed: true),
                 inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9\-]'))],
-                style: TextStyle(color: AppColors.textMain),
-                decoration: _inputDec('예: 1,500,000'),
+                style: const TextStyle(color: AppColors.textMain),
+                decoration: _inputDec('예: 1,500,000 또는 -500,000').copyWith(
+                  suffixIcon: TextButton(
+                    onPressed: _toggleBalanceSign,
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(44, 36),
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                    ),
+                    child: const Text(
+                      '+/-',
+                      style: TextStyle(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
+                ),
                 onChanged: (value) {
                   String text = value.replaceAll(',', '');
                   if (text.isEmpty || text == '-') return;
@@ -386,6 +402,28 @@ class _AddAccountSheetUiState extends State<AddAccountSheetUi> {
         backgroundColor: AppColors.primary,
         duration: const Duration(seconds: 2),
       ),
+    );
+  }
+
+  void _toggleBalanceSign() {
+    final raw = _balanceCtrl.text.replaceAll(',', '').trim();
+    if (raw.isEmpty) {
+      _balanceCtrl.value = const TextEditingValue(
+        text: '-',
+        selection: TextSelection.collapsed(offset: 1),
+      );
+      return;
+    }
+    if (raw == '-') {
+      _balanceCtrl.clear();
+      return;
+    }
+    final number = int.tryParse(raw);
+    if (number == null) return;
+    final formatted = formatNumber(-number);
+    _balanceCtrl.value = TextEditingValue(
+      text: formatted,
+      selection: TextSelection.collapsed(offset: formatted.length),
     );
   }
 
