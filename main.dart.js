@@ -24961,7 +24961,9 @@ _.c=c
 _.d=d
 _.e="all"
 _.f=e
-_.y=_.x=_.w=_.r=!0
+_.r=!0
+_.x=_.w=!1
+_.y=!0
 _.z=f
 _.C$=0
 _.D$=g
@@ -85971,13 +85973,13 @@ return A.T(o.oJ("isAccountsExpanded"),$async$e8)
 case 3:p=b
 q.r=p==null?!0:p
 s=4
-return A.T(o.oJ("isRecurringIncomeExpanded"),$async$e8)
+return A.T(o.oJ("isRecurringIncomeExpanded_v2"),$async$e8)
 case 4:p=b
-q.w=p==null?!0:p
+q.w=p==null?!1:p
 s=5
-return A.T(o.oJ("isRecurringExpenseExpanded"),$async$e8)
+return A.T(o.oJ("isRecurringExpenseExpanded_v2"),$async$e8)
 case 5:p=b
-q.x=p==null?!0:p
+q.x=p==null?!1:p
 s=6
 return A.T(o.oJ("isAssetVisible"),$async$e8)
 case 6:o=b
@@ -87809,7 +87811,7 @@ A.aiK.prototype={
 $0(){var s=this.a
 s.x=!s.x
 s.a8()
-s.a.je("isRecurringExpenseExpanded",s.x)},
+s.a.je("isRecurringExpenseExpanded_v2",s.x)},
 $S:0}
 A.aiL.prototype={
 $1(a){return this.a.Hd(a)},
@@ -87827,7 +87829,7 @@ A.aiT.prototype={
 $0(){var s=this.a
 s.w=!s.w
 s.a8()
-s.a.je("isRecurringIncomeExpanded",s.w)},
+s.a.je("isRecurringIncomeExpanded_v2",s.w)},
 $S:0}
 A.aiU.prototype={
 $1(a){return this.a.Hd(a)},
@@ -88011,14 +88013,16 @@ o=t.s
 l.d=A.a(["all"],o)
 l.e="all"
 l.f=m
-l.y=l.x=l.w=l.r=!0
+l.r=!0
+l.x=l.w=!1
+l.y=!0
 l.z=A.a(["income","expense","upcoming_income","upcoming_expense","expected_asset","recurring_expense","recurring_income"],o)
 l.a8()
 o=l.a
 o.pb(l.z)
 o.je("isAccountsExpanded",!0)
-o.je("isRecurringIncomeExpanded",!0)
-o.je("isRecurringExpenseExpanded",!0)
+o.je("isRecurringIncomeExpanded_v2",!1)
+o.je("isRecurringExpenseExpanded_v2",!1)
 o.je("isAssetVisible",!0)}case 1:return A.M(q,r)}})
 return A.N($async$$0,r)},
 $S:26}
