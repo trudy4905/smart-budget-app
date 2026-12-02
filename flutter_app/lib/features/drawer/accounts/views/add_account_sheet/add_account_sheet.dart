@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_app/features/drawer/accounts/view_models/account_view_model.dart';
-import 'package:flutter_app/features/drawer/accounts/models/account.dart';
+import 'package:flutter_app/core/models/account.dart';
 import 'package:flutter_app/features/drawer/accounts/views/add_account_sheet/widgets/add_account_sheet_ui.dart';
 
 class AddAccountSheet extends StatelessWidget {

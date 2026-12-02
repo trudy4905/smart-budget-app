@@ -4,8 +4,8 @@ import 'package:flutter_app/features/home/add_transaction/view_models/transactio
 import 'package:flutter_app/features/drawer/accounts/view_models/account_view_model.dart';
 import 'package:flutter_app/features/categories/view_models/category_view_model.dart';
 import 'package:flutter_app/core/providers/ui_view_model.dart';
-import 'package:flutter_app/features/home/add_transaction/models/transaction.dart';
-import 'package:flutter_app/features/categories/models/category_info.dart';
+import 'package:flutter_app/core/models/transaction.dart';
+import 'package:flutter_app/core/models/category_info.dart';
 import 'package:flutter_app/features/home/add_transaction/views/widgets/add_transaction_form_ui.dart';
 import 'package:flutter_app/features/home/add_transaction/views/widgets/category_dialogs.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';
@@ -33,41 +33,29 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
   }
 
   void _save(String type, int amount, String dateStr, String category, String accountId, String memo, bool isFixed) {
-    final baseId = 'tx_${DateTime.now().millisecondsSinceEpoch}';
-
+    final txVM = context.read<TransactionViewModel>();
     if (isFixed) {
-      final parts = dateStr.split('-');
-      int y = int.parse(parts[0]);
-      int m = int.parse(parts[1]);
-      int d = int.parse(parts[2]);
-      
-      List<Transaction> txs = [];
-      for (int i = 0; i < 60; i++) {
-        int curM = m + i;
-        int curY = y + ((curM - 1) ~/ 12);
-        curM = ((curM - 1) % 12) + 1;
-        
-        int lastDay = DateTime(curY, curM + 1, 0).day;
-        int curD = d > lastDay ? lastDay : d;
-        
-        final loopDateStr = '$curY-${curM.toString().padLeft(2, '0')}-${curD.toString().padLeft(2, '0')}';
-        
-        txs.add(Transaction(
-          id: '${baseId}_$i',
-          date: loopDateStr, accountId: accountId, type: type,
-          amount: amount, category: category, memo: memo, payment: '자동',
-          isRecurring: true, recurringId: baseId,
-        ));
-      }
-      context.read<TransactionViewModel>().addTransactions(txs);
+      txVM.addRecurringTransactions(
+        type: type,
+        amount: amount,
+        startDateStr: dateStr,
+        category: category,
+        accountId: accountId,
+        memo: memo,
+      );
     } else {
-      context.read<TransactionViewModel>().addTransaction(Transaction(
-        id: baseId,
-        date: dateStr, accountId: accountId, type: type,
-        amount: amount, category: category, memo: memo, payment: '자동',
+      txVM.addTransaction(Transaction(
+        id: 'tx_${DateTime.now().millisecondsSinceEpoch}',
+        date: dateStr,
+        accountId: accountId,
+        type: type,
+        amount: amount,
+        category: category,
+        memo: memo,
+        payment: '자동',
       ));
     }
-    
+
     Navigator.pop(context);
   }
 
@@ -82,6 +70,9 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
           onSave: (emoji, name) {
             final newCat = CategoryInfo(name: name, emoji: emoji, color: cat.color, type: cat.type);
             context.read<CategoryViewModel>().updateCategory(newCat, cat.name);
+            if (name != cat.name) {
+              context.read<TransactionViewModel>().transferCategory(cat.name, name);
+            }
             _formKey.currentState?.setCategory(name);
           }
         );

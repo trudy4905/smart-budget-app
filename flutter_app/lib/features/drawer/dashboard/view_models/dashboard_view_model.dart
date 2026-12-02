@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:collection/collection.dart';
-import 'package:flutter_app/features/drawer/accounts/models/account.dart';
-import 'package:flutter_app/features/home/add_transaction/models/transaction.dart';
+import 'package:flutter_app/core/models/account.dart';
+import 'package:flutter_app/core/models/transaction.dart';
 import 'package:flutter_app/features/drawer/dashboard/models/dashboard_summary.dart';
 import 'package:flutter_app/features/drawer/accounts/view_models/account_view_model.dart';
 import 'package:flutter_app/features/home/add_transaction/view_models/transaction_view_model.dart';
@@ -328,70 +328,40 @@ class DashboardViewModel extends ChangeNotifier {
 
   int getBankAccountBalance(String bankAccountId, {DateTime? upToDate}) {
     final now = upToDate ?? assetReferenceDate;
-    final todayStr = '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+    final todayStr = _ymd(now);
     final nowOnly = DateTime(now.year, now.month, now.day);
-    
-    final bank = accounts.firstWhereOrNull((a) => a.id == bankAccountId);
+
+    final accountMap = {for (final a in accounts) a.id: a};
+    final bank = accountMap[bankAccountId];
     if (bank == null) return 0;
-    
+
     int bal = bank.initialBalance;
     for (final t in transactions) {
       if (t.date.compareTo(todayStr) > 0) continue;
-      
+
       bool appliesToBank = false;
       if (t.accountId == bankAccountId) {
         appliesToBank = true;
       } else {
-        final txAcc = accounts.firstWhereOrNull((a) => a.id == t.accountId);
+        final txAcc = accountMap[t.accountId];
         if (txAcc != null && txAcc.linkedBankAccountId == bankAccountId) {
           if (txAcc.isDebit) {
             appliesToBank = true;
           } else if (txAcc.isCredit) {
-            final parts = t.date.split('-');
-            if (parts.length >= 3) {
-              final txDate = DateTime(int.parse(parts[0]), int.parse(parts[1]), int.parse(parts[2]));
-              if (_isCardTransactionSettled(txAcc, txDate, nowOnly)) {
-                appliesToBank = true;
-              }
+            final txDate = _parseDate(t.date);
+            if (txDate != null && _isCardTransactionSettled(txAcc, txDate, nowOnly)) {
+              appliesToBank = true;
             }
           }
         }
       }
-      
+
       if (appliesToBank) {
         if (t.type == 'income') bal += t.amount;
         if (t.type == 'expense') bal -= t.amount;
       }
     }
     return bal;
-  }
-
-  int getCreditCardDebt(String cardId, {DateTime? upToDate}) {
-    final now = upToDate ?? assetReferenceDate;
-    final todayStr = '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
-    
-    int debt = 0;
-    for (final t in transactions) {
-      if (t.accountId == cardId) {
-        if (t.date.compareTo(todayStr) > 0) continue;
-        if (t.type == 'expense') debt -= t.amount;
-        if (t.type == 'income') debt += t.amount;
-      }
-    }
-    return debt;
-  }
-
-  int getCardBillForMonth(String cardId, int year, int month) {
-    final now = assetReferenceDate;
-    final todayStr = '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
-
-    return transactions.where((t) {
-      if (t.date.compareTo(todayStr) > 0) return false;
-      final parts = t.date.split('-');
-      final y = int.tryParse(parts[0]) ?? 0;
-      final m = int.tryParse(parts[1]) ?? 0;
-      return t.accountId == cardId && y == year && m == month && t.type == 'expense';
-    }).fold(0, (sum, t) => sum + t.amount);
   }
 }
 

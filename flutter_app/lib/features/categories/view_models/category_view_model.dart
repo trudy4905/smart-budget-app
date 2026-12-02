@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app/features/categories/models/category_info.dart';
+import 'package:flutter_app/core/models/category_info.dart';
 import 'package:flutter_app/core/services/storage_service.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';
 
 class CategoryViewModel extends ChangeNotifier {
-  final StorageService _storageService = StorageService();
+  final StorageService _storageService;
   List<CategoryInfo> categories = [];
+
+  CategoryViewModel({StorageService? storageService})
+      : _storageService = storageService ?? StorageService();
 
   Future<void> init() async {
     final loaded = await _storageService.loadCategories();

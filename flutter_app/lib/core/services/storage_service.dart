@@ -1,12 +1,11 @@
-﻿import 'dart:convert';
+import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:flutter_app/features/drawer/accounts/models/account.dart';
-import 'package:flutter_app/features/home/add_transaction/models/transaction.dart';
-import 'package:flutter_app/features/categories/models/category_info.dart';
+import 'package:flutter_app/core/models/account.dart';
+import 'package:flutter_app/core/models/transaction.dart';
+import 'package:flutter_app/core/models/category_info.dart';
 
 const kStorageKeyTx = 'smart_budget_transactions_v6.0';
 const kStorageKeyAcc = 'smart_budget_accounts_v6.0';
-const kStorageKeyRec = 'smart_budget_recurring_v6.0';
 const kStorageKeyCat = 'smart_budget_categories_v6.0';
 const kStorageKeyOrder = 'dashboardItemOrder';
 
@@ -97,11 +96,6 @@ class StorageService {
   Future<void> saveBool(String key, bool value) async {
     final prefs = await _prefs;
     await prefs.setBool(key, value);
-  }
-
-  Future<void> clearAll() async {
-    final prefs = await _prefs;
-    await prefs.clear();
   }
 }
 

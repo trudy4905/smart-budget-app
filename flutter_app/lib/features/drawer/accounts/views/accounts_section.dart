@@ -4,7 +4,8 @@ import 'package:provider/provider.dart';
 import 'package:flutter_app/features/drawer/dashboard/view_models/dashboard_view_model.dart';
 import 'package:flutter_app/core/providers/ui_view_model.dart';
 import 'package:flutter_app/features/drawer/accounts/view_models/account_view_model.dart';
-import 'package:flutter_app/features/drawer/accounts/models/account.dart';
+import 'package:flutter_app/features/home/add_transaction/view_models/transaction_view_model.dart';
+import 'package:flutter_app/core/models/account.dart';
 import 'package:flutter_app/features/drawer/accounts/views/add_account_sheet/add_account_sheet.dart';
 import 'package:flutter_app/features/drawer/accounts/views/widgets/accounts_section_ui.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';
@@ -50,7 +51,16 @@ class AccountsSection extends StatelessWidget {
         actions: [
           TextButton(onPressed: () => Navigator.pop(context), child: Text('취소', style: GoogleFonts.notoSansKr(color: AppColors.textHint))),
           TextButton(
-            onPressed: () { accountVM.deleteAccount(acc.id); Navigator.pop(context); },
+            onPressed: () {
+              accountVM.deleteAccount(acc.id);
+              context.read<TransactionViewModel>().deleteTransactionsByAccount(acc.id);
+              final uiVM = context.read<UiViewModel>();
+              if (!uiVM.selectedAccountIds.contains('all') && uiVM.selectedAccountIds.contains(acc.id)) {
+                final next = uiVM.selectedAccountIds.where((id) => id != acc.id).toList();
+                uiVM.setSelectedAccountIds(next.isEmpty ? ['all'] : next);
+              }
+              Navigator.pop(context);
+            },
             child: Text('삭제', style: GoogleFonts.notoSansKr(color: AppColors.expense)),
           ),
         ],

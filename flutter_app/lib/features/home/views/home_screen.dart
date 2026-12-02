@@ -262,7 +262,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Center(
                       child: Text('${i + 1}월',
                           style: GoogleFonts.notoSansKr(
-                            color: isActive ? AppColors.textMain : AppColors.textSub,
+                            color: isActive ? Colors.white : AppColors.textSub,
                             fontWeight: isActive ? FontWeight.w700 : FontWeight.w400,
                             fontSize: 13,
                           )),

@@ -17,21 +17,19 @@ void main() {
           ChangeNotifierProvider(create: (_) => AccountViewModel()),
           ChangeNotifierProvider(create: (_) => TransactionViewModel()),
           ChangeNotifierProvider(create: (_) => CategoryViewModel()),
-          ChangeNotifierProxyProvider3<AccountViewModel, TransactionViewModel, UiViewModel, RecurringViewModel>(
+          ChangeNotifierProvider(
             create: (context) => RecurringViewModel(
-              Provider.of<TransactionViewModel>(context, listen: false),
-              Provider.of<AccountViewModel>(context, listen: false),
-              Provider.of<UiViewModel>(context, listen: false),
+              context.read<TransactionViewModel>(),
+              context.read<AccountViewModel>(),
+              context.read<UiViewModel>(),
             ),
-            update: (context, accVM, txVM, uiVM, previous) => previous ?? RecurringViewModel(txVM, accVM, uiVM),
           ),
-          ChangeNotifierProxyProvider3<AccountViewModel, TransactionViewModel, UiViewModel, DashboardViewModel>(
+          ChangeNotifierProvider(
             create: (context) => DashboardViewModel(
-              Provider.of<AccountViewModel>(context, listen: false),
-              Provider.of<TransactionViewModel>(context, listen: false),
-              Provider.of<UiViewModel>(context, listen: false),
+              context.read<AccountViewModel>(),
+              context.read<TransactionViewModel>(),
+              context.read<UiViewModel>(),
             ),
-            update: (context, accVM, txVM, uiVM, previous) => previous ?? DashboardViewModel(accVM, txVM, uiVM),
           ),
         ],
         child: const SmartBudgetApp(),

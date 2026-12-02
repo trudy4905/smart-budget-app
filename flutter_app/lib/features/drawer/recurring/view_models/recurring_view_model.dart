@@ -1,6 +1,6 @@
-﻿import 'package:flutter/material.dart';
-import 'package:flutter_app/features/home/add_transaction/models/transaction.dart';
-import 'package:flutter_app/features/drawer/accounts/models/account.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_app/core/models/transaction.dart';
+import 'package:flutter_app/core/models/account.dart';
 import 'package:flutter_app/features/home/add_transaction/view_models/transaction_view_model.dart';
 import 'package:flutter_app/features/drawer/accounts/view_models/account_view_model.dart';
 import 'package:flutter_app/core/providers/ui_view_model.dart';

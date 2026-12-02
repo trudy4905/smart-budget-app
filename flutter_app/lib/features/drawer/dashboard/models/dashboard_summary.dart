@@ -1,5 +1,5 @@
-import 'package:flutter_app/features/drawer/accounts/models/account.dart';
-import 'package:flutter_app/features/home/add_transaction/models/transaction.dart';
+import 'package:flutter_app/core/models/account.dart';
+import 'package:flutter_app/core/models/transaction.dart';
 
 class CardPaymentInfo {
   final Account account;
@@ -50,7 +50,6 @@ class DashboardSummary {
   int get totalAlreadyPaid => alreadyPaidCashDebit + alreadyPaidFixed + alreadyPaidCard;
   int get totalUpcomingFixedExpense => upcomingExpenseList.fold(0, (s, e) => s + e.tx.amount);
   int get totalUpcomingCard => upcomingCardPayments.fold(0, (s, e) => s + e.amount);
-  int get totalOngoingCard => ongoingCardAccumulations.fold(0, (s, e) => s + e.amount);
   int get totalUpcomingExpense => totalUpcomingFixedExpense + totalUpcomingCard;
   
   int get remaining => (totalAlreadyReceived + totalUpcomingIncome) - (totalAlreadyPaid + totalUpcomingExpense);

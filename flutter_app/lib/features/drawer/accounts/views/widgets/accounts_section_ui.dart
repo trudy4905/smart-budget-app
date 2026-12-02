@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter_app/features/drawer/accounts/models/account.dart';
+import 'package:flutter_app/core/models/account.dart';
 import 'package:flutter_app/core/utils/helpers.dart';
 import 'package:flutter_app/features/drawer/accounts/views/widgets/account_list_item.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';

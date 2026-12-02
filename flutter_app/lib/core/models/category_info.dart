@@ -39,7 +39,3 @@ const kIncomeCategories = [
   CategoryInfo(name: '부수입', emoji: '📈', color: AppColors.primary, type: 'income'),
   CategoryInfo(name: '상여금', emoji: '🏆', color: Color(0xFF7C3AED), type: 'income'),
 ];
-
-
-
-// ============================================================

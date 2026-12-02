@@ -1,10 +1,11 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter_app/features/home/add_transaction/models/transaction.dart';
-import 'package:flutter_app/features/drawer/accounts/models/account.dart';
+import 'package:flutter_app/core/models/transaction.dart';
+import 'package:flutter_app/core/models/account.dart';
 import 'package:flutter_app/core/utils/helpers.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';
-import 'package:flutter_app/features/categories/models/category_info.dart';
+import 'package:flutter_app/core/models/category_info.dart';
 
 /// Calendar grid widget
 class CalendarGrid extends StatelessWidget {

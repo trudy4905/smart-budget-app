@@ -1,15 +1,5 @@
 import 'package:flutter/material.dart';
 
-// Extension helper
-extension IterableExtension<T> on Iterable<T> {
-  T? firstWhereOrNull(bool Function(T) test) {
-    for (final e in this) {
-      if (test(e)) return e;
-    }
-    return null;
-  }
-}
-
 // Number formatting helpers
 String formatNumber(int n) {
   final s = n.abs().toString();
@@ -23,12 +13,14 @@ String formatNumber(int n) {
 }
 
 String formatCompactNumber(int n) {
-  if (n >= 10000) {
-    final man = n ~/ 10000;
-    final rem = (n % 10000) ~/ 1000;
-    return rem > 0 ? '$man만$rem천' : '$man만';
-  } else if (n >= 1000) {
-    return '${n ~/ 1000}천';
+  final sign = n < 0 ? '-' : '';
+  final absN = n.abs();
+  if (absN >= 10000) {
+    final man = absN ~/ 10000;
+    final rem = (absN % 10000) ~/ 1000;
+    return rem > 0 ? '$sign$man만$rem천' : '$sign$man만';
+  } else if (absN >= 1000) {
+    return '$sign${absN ~/ 1000}천';
   }
   return n.toString();
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter_app/features/categories/models/category_info.dart';
+import 'package:flutter_app/core/models/category_info.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';
 
 InputDecoration _inputDecoration(String hint) => InputDecoration(

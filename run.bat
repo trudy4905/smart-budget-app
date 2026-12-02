@@ -28,7 +28,12 @@ if %ERRORLEVEL% NEQ 0 (
 echo.
 echo [2/2] Flutter 앱 실행 (flutter run)...
 cd /d "%~dp0flutter_app"
-call C:\src\flutter\bin\flutter.bat run
+where flutter >nul 2>nul
+if %ERRORLEVEL% EQU 0 (
+    call flutter run
+) else (
+    call C:\src\flutter\bin\flutter.bat run
+)
 
 if %ERRORLEVEL% NEQ 0 (
     echo.

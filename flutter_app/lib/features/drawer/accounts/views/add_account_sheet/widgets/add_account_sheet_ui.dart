@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter_app/features/drawer/accounts/models/account.dart';
+import 'package:flutter_app/core/models/account.dart';
 import 'package:flutter_app/core/utils/helpers.dart';
 import 'package:flutter_app/features/drawer/accounts/views/add_account_sheet/constants/account_constants.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';

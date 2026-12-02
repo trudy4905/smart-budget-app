@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app/features/drawer/dashboard/view_models/dashboard_view_model.dart';
 import 'package:flutter_app/features/categories/view_models/category_view_model.dart';
-import 'package:flutter_app/features/home/add_transaction/models/transaction.dart';
+import 'package:flutter_app/core/models/transaction.dart';
 import 'package:flutter_app/features/asset_detail/models/asset_view_mode.dart';
 import 'package:flutter_app/features/asset_detail/models/monthly_asset_data.dart';
 import 'package:flutter_app/features/asset_detail/models/category_spending_item.dart';
@@ -16,6 +16,7 @@ class AssetDetailViewModel extends ChangeNotifier {
 
   AssetViewMode _viewMode = AssetViewMode.monthly;
   late DateTime _selectedDate;
+  List<MonthlyAssetData>? _cachedDataList;
 
   AssetDetailViewModel({
     required this.dashboardVM,
@@ -23,16 +24,29 @@ class AssetDetailViewModel extends ChangeNotifier {
   }) {
     final now = DateTime.now();
     _selectedDate = DateTime(now.year, now.month, 1);
+    dashboardVM.addListener(_invalidateCache);
+    categoryVM.addListener(_invalidateCache);
+  }
+
+  @override
+  void dispose() {
+    dashboardVM.removeListener(_invalidateCache);
+    categoryVM.removeListener(_invalidateCache);
+    super.dispose();
+  }
+
+  void _invalidateCache() {
+    _cachedDataList = null;
+    notifyListeners();
   }
 
   AssetViewMode get viewMode => _viewMode;
   DateTime get selectedDate => _selectedDate;
-  // 호환성을 위한 게터
-  DateTime get selectedMonth => _selectedDate;
 
   void setViewMode(AssetViewMode mode) {
     if (_viewMode == mode) return;
     _viewMode = mode;
+    _cachedDataList = null;
     final now = DateTime.now();
     if (_viewMode == AssetViewMode.monthly) {
       _selectedDate = DateTime(now.year, now.month, 1);
@@ -51,13 +65,10 @@ class AssetDetailViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void selectMonth(DateTime month) => selectDate(month);
-
   List<MonthlyAssetData> getDataList() {
-    return _viewMode == AssetViewMode.monthly ? _getMonthlyDataList() : _getYearlyDataList();
+    return _cachedDataList ??=
+        _viewMode == AssetViewMode.monthly ? _getMonthlyDataList() : _getYearlyDataList();
   }
-
-  List<MonthlyAssetData> getMonthlyDataList() => getDataList();
 
   MonthlyAssetData getSelectedData() {
     final list = getDataList();
@@ -73,8 +84,6 @@ class AssetDetailViewModel extends ChangeNotifier {
       );
     }
   }
-
-  MonthlyAssetData getSelectedMonthData() => getSelectedData();
 
   // -------------------------------------------------------------
   // 월별 데이터 (과거 첫 거래월 ~ 현재 + 36개월)

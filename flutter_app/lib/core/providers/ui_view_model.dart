@@ -2,7 +2,10 @@
 import 'package:flutter_app/core/services/storage_service.dart';
 
 class UiViewModel extends ChangeNotifier {
-  final StorageService _storageService = StorageService();
+  final StorageService _storageService;
+
+  UiViewModel({StorageService? storageService})
+      : _storageService = storageService ?? StorageService();
 
   DateTime currentDate = DateTime(DateTime.now().year, DateTime.now().month, 1);
   String selectedDateStr = _formatDate(DateTime.now());

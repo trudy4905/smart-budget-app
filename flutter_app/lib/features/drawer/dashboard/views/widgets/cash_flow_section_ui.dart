@@ -1,7 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_app/features/drawer/dashboard/models/dashboard_summary.dart';
-import 'package:flutter_app/features/drawer/dashboard/views/cash_flow_widgets.dart';
+import 'package:flutter_app/features/drawer/dashboard/views/widgets/cash_flow_widgets.dart';
 import 'package:flutter_app/features/drawer/dashboard/views/expected_asset_card.dart';
 import 'package:flutter_app/features/drawer/recurring/views/recurring_expense_section.dart';
 import 'package:flutter_app/features/drawer/recurring/views/recurring_income_section.dart';

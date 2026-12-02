@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_app/core/providers/ui_view_model.dart';
 import 'package:flutter_app/features/drawer/dashboard/view_models/dashboard_view_model.dart';
-import 'package:flutter_app/features/drawer/dashboard/views/drawer_side_panel.dart';
+import 'package:flutter_app/features/drawer/dashboard/views/widgets/drawer_side_panel.dart';
 import 'package:flutter_app/features/drawer/dashboard/models/dashboard_summary.dart';
 import 'package:flutter_app/features/drawer/dashboard/views/widgets/cash_flow_section_ui.dart';
 

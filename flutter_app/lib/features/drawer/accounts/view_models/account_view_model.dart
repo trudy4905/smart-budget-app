@@ -1,10 +1,13 @@
-﻿import 'package:flutter/material.dart';
-import 'package:flutter_app/features/drawer/accounts/models/account.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_app/core/models/account.dart';
 import 'package:flutter_app/core/services/storage_service.dart';
 
 class AccountViewModel extends ChangeNotifier {
-  final StorageService _storageService = StorageService();
+  final StorageService _storageService;
   List<Account> accounts = [];
+
+  AccountViewModel({StorageService? storageService})
+      : _storageService = storageService ?? StorageService();
 
   Future<void> init() async {
     final loaded = await _storageService.loadAccounts();
@@ -38,6 +41,11 @@ class AccountViewModel extends ChangeNotifier {
 
   void deleteAccount(String accountId) {
     accounts.removeWhere((a) => a.id == accountId);
+    for (final a in accounts) {
+      if (a.linkedBankAccountId == accountId) {
+        a.linkedBankAccountId = null;
+      }
+    }
     _saveAccounts();
     notifyListeners();
   }
@@ -50,8 +58,29 @@ class AccountViewModel extends ChangeNotifier {
 
   List<Account> _sampleAccounts() {
     return [
-      Account(id: 'acc_1', name: '월급통장', type: 'bank', color: '#3B82F6', initialBalance: 0, bank: 'KB국민'),
-      Account(id: 'acc_2', name: '생활비카드', type: 'credit', color: '#EF4444', initialBalance: 0, bank: '신한카드', linkedBankAccountId: 'acc_1'),
+      Account(
+        id: 'acc_1',
+        name: '월급통장',
+        type: 'bank',
+        color: '#3B82F6',
+        initialBalance: 0,
+        bank: 'KB국민은행',
+      ),
+      Account(
+        id: 'acc_2',
+        name: '생활비카드',
+        type: 'card',
+        cardKind: 'credit',
+        paymentDay: 25,
+        billingStartMonth: -1,
+        billingStartDay: 1,
+        billingEndMonth: -1,
+        billingEndDay: 31,
+        color: '#EF4444',
+        initialBalance: 0,
+        bank: '신한카드',
+        linkedBankAccountId: 'acc_1',
+      ),
     ];
   }
 }
