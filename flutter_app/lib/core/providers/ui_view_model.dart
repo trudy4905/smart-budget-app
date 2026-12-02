@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_app/core/services/storage_service.dart';
 
 class UiViewModel extends ChangeNotifier {
