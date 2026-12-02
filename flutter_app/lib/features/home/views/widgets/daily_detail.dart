@@ -1,6 +1,5 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/core/models/transaction.dart';
 import 'package:flutter_app/core/models/account.dart';
 import 'package:flutter_app/core/models/category_info.dart';
@@ -46,7 +45,7 @@ class DailyDetail extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(titleText, style: GoogleFonts.notoSansKr(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.textMain)),
+              Text(titleText, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.textMain)),
               const Spacer(),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -54,11 +53,11 @@ class DailyDetail extends StatelessWidget {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text('수입 ₩${formatNumber(dailyIncome)}', style: GoogleFonts.notoSansKr(fontSize: 11, color: const Color(0xFF059669))),
+                      Text('수입 ₩${formatNumber(dailyIncome)}', style: TextStyle(fontSize: 11, color: const Color(0xFF059669))),
                       const SizedBox(width: 6),
-                      Text('지출 ₩${formatNumber(dailyExpense)}', style: GoogleFonts.notoSansKr(fontSize: 11, color: AppColors.expense)),
+                      Text('지출 ₩${formatNumber(dailyExpense)}', style: TextStyle(fontSize: 11, color: AppColors.expense)),
                       const SizedBox(width: 6),
-                      Text('합계 ₩${formatNumber(total)}', style: GoogleFonts.notoSansKr(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textMain)),
+                      Text('합계 ₩${formatNumber(total)}', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textMain)),
                     ],
                   ),
                 ],
@@ -73,9 +72,9 @@ class DailyDetail extends StatelessWidget {
                     children: [
                       const Icon(Icons.receipt_long_outlined, color: AppColors.divider, size: 40),
                       const SizedBox(height: 8),
-                      Text('등록된 내역이 없습니다', style: GoogleFonts.notoSansKr(color: AppColors.textHint, fontSize: 13)),
+                      Text('등록된 내역이 없습니다', style: TextStyle(color: AppColors.textHint, fontSize: 13)),
                       const SizedBox(height: 4),
-                      Text('+ 항목 추가를 눌러 기록해보세요', style: GoogleFonts.notoSansKr(color: const Color(0xFFF8FAFC), fontSize: 11)),
+                      Text('+ 항목 추가를 눌러 기록해보세요', style: TextStyle(color: const Color(0xFFF8FAFC), fontSize: 11)),
                     ],
                   ),
                 )
@@ -144,11 +143,11 @@ class _TxItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(tx.memo.isNotEmpty ? '${tx.category} (${tx.memo})' : tx.category,
-                    style: GoogleFonts.notoSansKr(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textMain),
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textMain),
                     overflow: TextOverflow.ellipsis),
                 const SizedBox(height: 3),
                 Text(accLabel,
-                    style: GoogleFonts.notoSansKr(fontSize: 10, color: AppColors.textHint),
+                    style: TextStyle(fontSize: 10, color: AppColors.textHint),
                     overflow: TextOverflow.ellipsis),
               ],
             ),
@@ -158,7 +157,7 @@ class _TxItem extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text('${isExpense ? '-' : '+'}₩${formatNumber(tx.amount)}',
-                  style: GoogleFonts.notoSansKr(fontSize: 13, fontWeight: FontWeight.w700, color: amountColor)),
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: amountColor)),
               const SizedBox(height: 4),
               if (!tx.isSettlement)
                 GestureDetector(
@@ -182,17 +181,17 @@ class _TxItem extends StatelessWidget {
         builder: (_) => AlertDialog(
           backgroundColor: AppColors.surface,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: Text('고정 지출 삭제', style: GoogleFonts.notoSansKr(fontWeight: FontWeight.w700, color: AppColors.textMain)),
-          content: Text('이 항목은 매달 반복되는 고정 지출입니다.\n어떻게 삭제하시겠습니까?', style: GoogleFonts.notoSansKr(color: AppColors.textSub)),
+          title: Text('고정 지출 삭제', style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.textMain)),
+          content: Text('이 항목은 매달 반복되는 고정 지출입니다.\n어떻게 삭제하시겠습니까?', style: TextStyle(color: AppColors.textSub)),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: Text('취소', style: GoogleFonts.notoSansKr(color: AppColors.textHint))),
+            TextButton(onPressed: () => Navigator.pop(context), child: Text('취소', style: TextStyle(color: AppColors.textHint))),
             TextButton(
               onPressed: () { onDeleteTransaction(tx.id); Navigator.pop(context); },
-              child: Text('이 항목만', style: GoogleFonts.notoSansKr(color: AppColors.expense, fontWeight: FontWeight.w700)),
+              child: Text('이 항목만', style: TextStyle(color: AppColors.expense, fontWeight: FontWeight.w700)),
             ),
             TextButton(
               onPressed: () { onDeleteRecurringTransactions(tx.recurringId!); Navigator.pop(context); },
-              child: Text('모든 일정', style: GoogleFonts.notoSansKr(color: AppColors.expense, fontWeight: FontWeight.w700)),
+              child: Text('모든 일정', style: TextStyle(color: AppColors.expense, fontWeight: FontWeight.w700)),
             ),
           ],
         ),
@@ -203,13 +202,13 @@ class _TxItem extends StatelessWidget {
         builder: (_) => AlertDialog(
           backgroundColor: AppColors.surface,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: Text('삭제', style: GoogleFonts.notoSansKr(fontWeight: FontWeight.w700, color: AppColors.textMain)),
-          content: Text('해당 내역을 삭제하시겠습니까?', style: GoogleFonts.notoSansKr(color: AppColors.textSub)),
+          title: Text('삭제', style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.textMain)),
+          content: Text('해당 내역을 삭제하시겠습니까?', style: TextStyle(color: AppColors.textSub)),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: Text('취소', style: GoogleFonts.notoSansKr(color: AppColors.textHint))),
+            TextButton(onPressed: () => Navigator.pop(context), child: Text('취소', style: TextStyle(color: AppColors.textHint))),
             TextButton(
               onPressed: () { onDeleteTransaction(tx.id); Navigator.pop(context); },
-              child: Text('삭제', style: GoogleFonts.notoSansKr(color: AppColors.expense, fontWeight: FontWeight.w700)),
+              child: Text('삭제', style: TextStyle(color: AppColors.expense, fontWeight: FontWeight.w700)),
             ),
           ],
         ),

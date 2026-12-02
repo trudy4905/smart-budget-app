@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_app/features/drawer/dashboard/view_models/dashboard_view_model.dart';
 import 'package:flutter_app/core/providers/ui_view_model.dart';
@@ -189,7 +188,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text('${uiVM.currentDate.year}년 ${uiVM.currentDate.month}월',
-                      style: GoogleFonts.notoSansKr(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textMain)),
+                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textMain)),
                   const SizedBox(width: 4),
                   const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.primary, size: 22),
                 ],
@@ -219,7 +218,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   const Icon(Icons.today_rounded, size: 16, color: AppColors.primary),
                   const SizedBox(width: 6),
                   Text('${now.day}일',
-                      style: GoogleFonts.notoSansKr(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textMain)),
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textMain)),
                 ],
               ),
             ),
@@ -241,7 +240,7 @@ class _HomeScreenState extends State<HomeScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               IconButton(icon: const Icon(Icons.chevron_left, color: AppColors.textMain), onPressed: () => setDialogState(() => displayYear--)),
-              Text('$displayYear년', style: GoogleFonts.notoSansKr(color: AppColors.textMain, fontWeight: FontWeight.w700, fontSize: 18)),
+              Text('$displayYear년', style: TextStyle(color: AppColors.textMain, fontWeight: FontWeight.w700, fontSize: 18)),
               IconButton(icon: const Icon(Icons.chevron_right, color: AppColors.textMain), onPressed: () => setDialogState(() => displayYear++)),
             ],
           ),
@@ -273,7 +272,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     child: Center(
                       child: Text('${i + 1}월',
-                          style: GoogleFonts.notoSansKr(
+                          style: TextStyle(
                             color: isActive ? Colors.white : AppColors.textSub,
                             fontWeight: isActive ? FontWeight.w700 : FontWeight.w400,
                             fontSize: 13,

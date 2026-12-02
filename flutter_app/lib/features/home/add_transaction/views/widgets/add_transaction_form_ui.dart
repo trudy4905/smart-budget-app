@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/core/models/category_info.dart';
 import 'package:flutter_app/core/models/account.dart';
 import 'package:flutter_app/core/utils/helpers.dart';
@@ -87,12 +86,12 @@ class AddTransactionFormUiState extends State<AddTransactionFormUi> {
           backgroundColor: AppColors.background,
           appBar: AppBar(
             backgroundColor: AppColors.background,
-            title: Text('항목 추가', style: GoogleFonts.notoSansKr(fontWeight: FontWeight.w700, color: AppColors.textMain)),
+            title: Text('항목 추가', style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.textMain)),
             leading: IconButton(icon: const Icon(Icons.close, color: AppColors.textMain), onPressed: () => Navigator.pop(context)),
             actions: [
               TextButton(
                 onPressed: _handleSave,
-                child: Text('저장', style: GoogleFonts.notoSansKr(color: AppColors.primary, fontWeight: FontWeight.w700, fontSize: 16)),
+                child: Text('저장', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700, fontSize: 16)),
               ),
             ],
           ),
@@ -125,7 +124,7 @@ class AddTransactionFormUiState extends State<AddTransactionFormUi> {
                   controller: _amountCtrl,
                   keyboardType: TextInputType.text,
                   inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9\-]'))],
-                  style: GoogleFonts.notoSansKr(color: AppColors.textMain, fontSize: 20, fontWeight: FontWeight.w700),
+                  style: TextStyle(color: AppColors.textMain, fontSize: 20, fontWeight: FontWeight.w700),
                   decoration: _inputDecoration('0').copyWith(
                     prefixText: '₩ ',
                     prefixStyle: const TextStyle(color: Color(0xFF475569), fontSize: 20, fontWeight: FontWeight.w700),
@@ -171,7 +170,7 @@ class AddTransactionFormUiState extends State<AddTransactionFormUi> {
                       children: [
                         const Icon(Icons.calendar_today_rounded, size: 16, color: AppColors.primary),
                         const SizedBox(width: 8),
-                        Text(_dateStr, style: GoogleFonts.notoSansKr(color: AppColors.textMain)),
+                        Text(_dateStr, style: TextStyle(color: AppColors.textMain)),
                       ],
                     ),
                   ),
@@ -199,7 +198,7 @@ class AddTransactionFormUiState extends State<AddTransactionFormUi> {
                             children: [
                               Text(c.emoji),
                               const SizedBox(width: 6),
-                              Text(c.name, style: GoogleFonts.notoSansKr(color: isSelected ? c.color : AppColors.textSub, fontSize: 12)),
+                              Text(c.name, style: TextStyle(color: isSelected ? c.color : AppColors.textSub, fontSize: 12)),
                             ],
                           ),
                         ),
@@ -219,7 +218,7 @@ class AddTransactionFormUiState extends State<AddTransactionFormUi> {
                           children: [
                             const Icon(Icons.add, size: 14, color: AppColors.textSub),
                             const SizedBox(width: 4),
-                            Text('추가', style: GoogleFonts.notoSansKr(color: AppColors.textSub, fontSize: 12)),
+                            Text('추가', style: TextStyle(color: AppColors.textSub, fontSize: 12)),
                           ],
                         ),
                       ),
@@ -239,7 +238,7 @@ class AddTransactionFormUiState extends State<AddTransactionFormUi> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Text('매달 고정 지출', style: GoogleFonts.notoSansKr(fontSize: 13, color: AppColors.textMain)),
+                    Text('매달 고정 지출', style: TextStyle(fontSize: 13, color: AppColors.textMain)),
                   ],
                 ),
                 const SizedBox(height: 16),
@@ -247,7 +246,7 @@ class AddTransactionFormUiState extends State<AddTransactionFormUi> {
                 DropdownButtonFormField<String>(
                   value: _accountId,
                   dropdownColor: AppColors.surface,
-                  style: GoogleFonts.notoSansKr(color: AppColors.textMain),
+                  style: TextStyle(color: AppColors.textMain),
                   decoration: _inputDecoration('결제수단 선택'),
                   items: [
                     ...widget.accounts.where((a) => _type == 'income' ? a.isBank : true).map((a) {
@@ -261,7 +260,7 @@ class AddTransactionFormUiState extends State<AddTransactionFormUi> {
                 _label('메모'),
                 TextField(
                   controller: _memoCtrl,
-                  style: GoogleFonts.notoSansKr(color: AppColors.textMain),
+                  style: TextStyle(color: AppColors.textMain),
                   decoration: _inputDecoration('메모를 입력하세요...'),
                 ),
                 const SizedBox(height: 80),
@@ -306,7 +305,7 @@ class AddTransactionFormUiState extends State<AddTransactionFormUi> {
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(20),
         ),
-        child: Text(label, style: GoogleFonts.notoSansKr(fontSize: 12, color: const Color(0xFF475569), fontWeight: FontWeight.w600)),
+        child: Text(label, style: TextStyle(fontSize: 12, color: const Color(0xFF475569), fontWeight: FontWeight.w600)),
       ),
     );
   }
@@ -314,13 +313,13 @@ class AddTransactionFormUiState extends State<AddTransactionFormUi> {
   Widget _label(String text) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: Text(text, style: GoogleFonts.notoSansKr(fontSize: 12, color: AppColors.textSub)),
+      child: Text(text, style: TextStyle(fontSize: 12, color: AppColors.textSub)),
     );
   }
 
   InputDecoration _inputDecoration(String hint) => InputDecoration(
         hintText: hint,
-        hintStyle: GoogleFonts.notoSansKr(color: AppColors.textHint),
+        hintStyle: TextStyle(color: AppColors.textHint),
         filled: true, fillColor: AppColors.surface,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -349,11 +348,11 @@ class AddTransactionFormUiState extends State<AddTransactionFormUi> {
   void _handleSave() {
     final amount = int.tryParse(_amountCtrl.text.replaceAll(',', '')) ?? 0;
     if (amount <= 0) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('금액을 입력해주세요', style: GoogleFonts.notoSansKr())));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('금액을 입력해주세요', style: TextStyle())));
       return;
     }
     if (_accountId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('결제수단을 선택해주세요', style: GoogleFonts.notoSansKr())));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('결제수단을 선택해주세요', style: TextStyle())));
       return;
     }
     widget.onSave(_type, amount, _dateStr, _category, _accountId!, _memoCtrl.text, _isFixed);

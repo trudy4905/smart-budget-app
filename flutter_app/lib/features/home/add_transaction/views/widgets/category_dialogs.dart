@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/core/models/category_info.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';
 
 InputDecoration _inputDecoration(String hint) => InputDecoration(
       hintText: hint,
-      hintStyle: GoogleFonts.notoSansKr(color: AppColors.textHint),
+      hintStyle: TextStyle(color: AppColors.textHint),
       filled: true, fillColor: AppColors.surface,
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -22,13 +21,13 @@ Future<void> showCategoryOptionsDialog({
     builder: (ctx) => AlertDialog(
       backgroundColor: AppColors.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: Text('${cat.emoji} ${cat.name}', style: GoogleFonts.notoSansKr(fontWeight: FontWeight.w700, color: AppColors.textMain)),
+      title: Text('${cat.emoji} ${cat.name}', style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.textMain)),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           ListTile(
             leading: const Icon(Icons.edit, color: AppColors.primary),
-            title: Text('수정', style: GoogleFonts.notoSansKr()),
+            title: Text('수정', style: TextStyle()),
             onTap: () {
               Navigator.pop(ctx);
               onEdit();
@@ -36,7 +35,7 @@ Future<void> showCategoryOptionsDialog({
           ),
           ListTile(
             leading: const Icon(Icons.delete, color: AppColors.expense),
-            title: Text('삭제', style: GoogleFonts.notoSansKr()),
+            title: Text('삭제', style: TextStyle()),
             onTap: () {
               Navigator.pop(ctx);
               onDelete();
@@ -61,7 +60,7 @@ Future<void> showCategoryEditDialog({
     builder: (ctx) => AlertDialog(
       backgroundColor: AppColors.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: Text(cat == null ? '새 카테고리 추가' : '카테고리 수정', style: GoogleFonts.notoSansKr(fontWeight: FontWeight.w700, color: AppColors.textMain)),
+      title: Text(cat == null ? '새 카테고리 추가' : '카테고리 수정', style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.textMain)),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -78,7 +77,7 @@ Future<void> showCategoryEditDialog({
         ],
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx), child: Text('취소', style: GoogleFonts.notoSansKr(color: AppColors.textHint))),
+        TextButton(onPressed: () => Navigator.pop(ctx), child: Text('취소', style: TextStyle(color: AppColors.textHint))),
         TextButton(
           onPressed: () {
             final emoji = emojiCtrl.text.trim();
@@ -87,7 +86,7 @@ Future<void> showCategoryEditDialog({
             onSave(emoji, name);
             Navigator.pop(ctx);
           },
-          child: Text('저장', style: GoogleFonts.notoSansKr(color: AppColors.primary, fontWeight: FontWeight.w700)),
+          child: Text('저장', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700)),
         ),
       ],
     ),
@@ -107,12 +106,12 @@ Future<void> showCategoryDeleteDialog({
       builder: (ctx, setDialogState) => AlertDialog(
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text('카테고리 삭제', style: GoogleFonts.notoSansKr(fontWeight: FontWeight.w700, color: AppColors.expense)),
+        title: Text('카테고리 삭제', style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.expense)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('이 카테고리로 작성된 내역들을 다른 카테고리로 이관하시겠습니까?', style: GoogleFonts.notoSansKr(color: AppColors.textMain)),
+            Text('이 카테고리로 작성된 내역들을 다른 카테고리로 이관하시겠습니까?', style: TextStyle(color: AppColors.textMain)),
             const SizedBox(height: 16),
             if (others.isNotEmpty)
               DropdownButtonFormField<String>(
@@ -123,17 +122,17 @@ Future<void> showCategoryDeleteDialog({
                 onChanged: (v) => setDialogState(() => selectedTransfer = v),
               )
             else
-              Text('이관할 다른 카테고리가 없습니다.', style: GoogleFonts.notoSansKr(color: AppColors.textHint)),
+              Text('이관할 다른 카테고리가 없습니다.', style: TextStyle(color: AppColors.textHint)),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text('취소', style: GoogleFonts.notoSansKr(color: AppColors.textHint))),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text('취소', style: TextStyle(color: AppColors.textHint))),
           TextButton(
             onPressed: () {
               onDeleteAndTransfer(selectedTransfer);
               Navigator.pop(ctx);
             },
-            child: Text('삭제 및 이관', style: GoogleFonts.notoSansKr(color: AppColors.expense, fontWeight: FontWeight.w700)),
+            child: Text('삭제 및 이관', style: TextStyle(color: AppColors.expense, fontWeight: FontWeight.w700)),
           ),
         ],
       ),

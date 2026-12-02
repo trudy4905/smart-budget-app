@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/features/asset_detail/models/asset_view_mode.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';
 
@@ -25,7 +24,7 @@ class SummaryHeaderWidget extends StatelessWidget {
           // 1. 볼드 '요약' 타이틀 (우측 메뉴 아이콘 없음)
           Text(
             '요약',
-            style: GoogleFonts.notoSansKr(
+            style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w800,
               color: AppColors.textMain,
@@ -43,7 +42,7 @@ class SummaryHeaderWidget extends StatelessWidget {
               children: [
                 Text(
                   modeLabel,
-                  style: GoogleFonts.notoSansKr(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: AppColors.textSub,
@@ -88,7 +87,7 @@ class SummaryHeaderWidget extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   '보기 방식 선택',
-                  style: GoogleFonts.notoSansKr(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textMain,
@@ -102,7 +101,7 @@ class SummaryHeaderWidget extends StatelessWidget {
                   ),
                   title: Text(
                     '월별 보기',
-                    style: GoogleFonts.notoSansKr(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: viewMode == AssetViewMode.monthly ? FontWeight.w700 : FontWeight.w500,
                       color: viewMode == AssetViewMode.monthly ? const Color(0xFF4F46E5) : AppColors.textMain,
@@ -123,7 +122,7 @@ class SummaryHeaderWidget extends StatelessWidget {
                   ),
                   title: Text(
                     '년도별 보기',
-                    style: GoogleFonts.notoSansKr(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: viewMode == AssetViewMode.yearly ? FontWeight.w700 : FontWeight.w500,
                       color: viewMode == AssetViewMode.yearly ? const Color(0xFF4F46E5) : AppColors.textMain,

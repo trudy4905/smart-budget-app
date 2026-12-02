@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_app/features/drawer/dashboard/view_models/dashboard_view_model.dart';
 import 'package:flutter_app/features/categories/view_models/category_view_model.dart';
@@ -45,7 +44,7 @@ class _AssetDetailScreenView extends StatelessWidget {
         ),
         title: Text(
           '자산 및 실적 통계',
-          style: GoogleFonts.notoSansKr(
+          style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w700,
             color: AppColors.textMain,

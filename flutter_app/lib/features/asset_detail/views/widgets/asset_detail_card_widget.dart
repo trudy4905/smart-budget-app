@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/features/asset_detail/models/monthly_asset_data.dart';
 import 'package:flutter_app/features/asset_detail/models/category_spending_item.dart';
 import 'package:flutter_app/core/utils/helpers.dart';
@@ -46,7 +45,7 @@ class AssetDetailCardWidget extends StatelessWidget {
                 children: [
                   Text(
                     data.fullTitle,
-                    style: GoogleFonts.notoSansKr(
+                    style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
                       color: AppColors.textMain,
@@ -82,7 +81,7 @@ class AssetDetailCardWidget extends StatelessWidget {
                     children: [
                       Text(
                         '순현금흐름 (KRW)',
-                        style: GoogleFonts.notoSansKr(
+                        style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: AppColors.textMain,
@@ -90,7 +89,7 @@ class AssetDetailCardWidget extends StatelessWidget {
                       ),
                       Text(
                         netFlow >= 0 ? '+₩${formatNumber(netFlow)}' : '₩${formatNumber(netFlow)}',
-                        style: GoogleFonts.notoSansKr(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
                           color: netFlow >= 0 ? const Color(0xFF059669) : const Color(0xFFE11D48),
@@ -106,7 +105,7 @@ class AssetDetailCardWidget extends StatelessWidget {
                     children: [
                       Text(
                         '해당 기간 총 자산',
-                        style: GoogleFonts.notoSansKr(
+                        style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: AppColors.textSub,
@@ -114,7 +113,7 @@ class AssetDetailCardWidget extends StatelessWidget {
                       ),
                       Text(
                         '₩${formatNumber(data.totalAsset)}',
-                        style: GoogleFonts.notoSansKr(
+                        style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
                           color: AppColors.textMain,
@@ -137,7 +136,7 @@ class AssetDetailCardWidget extends StatelessWidget {
                 tilePadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
                 title: Text(
                   '카테고리별 수입 통계',
-                  style: GoogleFonts.notoSansKr(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: AppColors.textMain,
@@ -166,7 +165,7 @@ class AssetDetailCardWidget extends StatelessWidget {
                 tilePadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
                 title: Text(
                   '카테고리별 소비 통계',
-                  style: GoogleFonts.notoSansKr(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: AppColors.textMain,
@@ -213,7 +212,7 @@ class AssetDetailCardWidget extends StatelessWidget {
             const SizedBox(width: 10),
             Text(
               title,
-              style: GoogleFonts.notoSansKr(
+              style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
                 color: AppColors.textMain,
@@ -223,7 +222,7 @@ class AssetDetailCardWidget extends StatelessWidget {
         ),
         Text(
           '₩${formatNumber(amount)}',
-          style: GoogleFonts.notoSansKr(
+          style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w700,
             color: AppColors.textMain,
@@ -239,7 +238,7 @@ class AssetDetailCardWidget extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: Text(
           emptyMessage,
-          style: GoogleFonts.notoSansKr(
+          style: TextStyle(
             fontSize: 13,
             color: AppColors.textSub,
           ),
@@ -262,7 +261,7 @@ class AssetDetailCardWidget extends StatelessWidget {
                       const SizedBox(width: 8),
                       Text(
                         cat.category,
-                        style: GoogleFonts.notoSansKr(
+                        style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: AppColors.textMain,
@@ -271,7 +270,7 @@ class AssetDetailCardWidget extends StatelessWidget {
                       const SizedBox(width: 6),
                       Text(
                         '(${(cat.percentage * 100).toStringAsFixed(1)}%)',
-                        style: GoogleFonts.notoSansKr(
+                        style: TextStyle(
                           fontSize: 12,
                           color: AppColors.textSub,
                         ),
@@ -280,7 +279,7 @@ class AssetDetailCardWidget extends StatelessWidget {
                   ),
                   Text(
                     '₩${formatNumber(cat.amount)}',
-                    style: GoogleFonts.notoSansKr(
+                    style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: AppColors.textMain,

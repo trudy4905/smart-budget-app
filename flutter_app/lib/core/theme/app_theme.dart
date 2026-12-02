@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';
 
 class AppTheme {
   static ThemeData get lightTheme {
     return ThemeData(
       brightness: Brightness.light,
+      fontFamily: 'Pretendard',
       scaffoldBackgroundColor: AppColors.background,
       primaryColor: AppColors.primary,
       colorScheme: const ColorScheme.light(
@@ -13,10 +13,11 @@ class AppTheme {
         secondary: AppColors.secondary,
         surface: AppColors.surface,
       ),
-      textTheme: GoogleFonts.notoSansKrTextTheme(ThemeData.light().textTheme).copyWith(
-        bodyLarge: GoogleFonts.notoSansKr(color: AppColors.textMain),
-        bodyMedium: GoogleFonts.notoSansKr(color: AppColors.textMain),
-      ),
+      textTheme: ThemeData.light().textTheme.apply(
+            fontFamily: 'Pretendard',
+            bodyColor: AppColors.textMain,
+            displayColor: AppColors.textMain,
+          ),
       drawerTheme: const DrawerThemeData(
         backgroundColor: AppColors.background,
       ),

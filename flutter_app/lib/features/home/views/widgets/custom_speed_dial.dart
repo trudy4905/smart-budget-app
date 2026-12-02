@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_app/core/theme/app_colors.dart';
 
 class CustomSpeedDial extends StatefulWidget {
@@ -84,7 +83,7 @@ class _CustomSpeedDialState extends State<CustomSpeedDial> with SingleTickerProv
             const SizedBox(width: 8),
             Text(
               label,
-              style: GoogleFonts.notoSansKr(
+              style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
                 color: color,
