@@ -175,53 +175,66 @@ class AccountsSectionUI extends StatelessWidget {
               ),
             ),
           ),
-          AnimatedCrossFade(
-            firstChild: Column(
-              children: [
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: Divider(color: AppColors.background, height: 1),
-                ),
-                ...banks.map((b) {
-                  final linkedCards = cards.where((c) => c.linkedBankAccountId == b.id).toList();
-                  return Column(
-                    children: [
-                      buildAccNode(b),
-                      ...linkedCards.map((c) => buildAccNode(c, isSubItem: true)),
-                    ],
-                  );
-                }),
-                Builder(
-                  builder: (context) {
-                    final unlinked = cards.where((c) => c.linkedBankAccountId == null || !banks.any((b) => b.id == c.linkedBankAccountId)).toList();
-                    if (unlinked.isEmpty) return const SizedBox.shrink();
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                          child: Row(
-                            children: [
-                              const SizedBox(width: 8, child: Divider(color: AppColors.divider, thickness: 1)),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 8),
-                                child: Text('미연결 계좌/카드 (${unlinked.length})', style: TextStyle(fontSize: 11, color: AppColors.textHint, fontWeight: FontWeight.w600)),
-                              ),
-                              const Expanded(child: Divider(color: AppColors.divider, thickness: 1)),
-                            ],
-                          ),
-                        ),
-                        ...unlinked.map((c) => buildAccNode(c)),
-                      ],
-                    );
-                  },
-                ),
-                const SizedBox(height: 8),
-              ],
-            ),
-            secondChild: const SizedBox(width: double.infinity),
-            crossFadeState: isExpanded ? CrossFadeState.showFirst : CrossFadeState.showSecond,
+          AnimatedSize(
             duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: isExpanded
+                ? Column(
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16),
+                        child: Divider(color: AppColors.background, height: 1),
+                      ),
+                      ...banks.map((b) {
+                        final linkedCards = cards.where((c) => c.linkedBankAccountId == b.id).toList();
+                        return Column(
+                          children: [
+                            buildAccNode(b),
+                            ...linkedCards.map((c) => buildAccNode(c, isSubItem: true)),
+                          ],
+                        );
+                      }),
+                      Builder(
+                        builder: (context) {
+                          final unlinked = cards
+                              .where((c) =>
+                                  c.linkedBankAccountId == null ||
+                                  !banks.any((b) => b.id == c.linkedBankAccountId))
+                              .toList();
+                          if (unlinked.isEmpty) return const SizedBox.shrink();
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                                child: Row(
+                                  children: [
+                                    const SizedBox(width: 8, child: Divider(color: AppColors.divider, thickness: 1)),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                                      child: Text(
+                                        '미연결 계좌/카드 (${unlinked.length})',
+                                        style: const TextStyle(
+                                          fontSize: 11,
+                                          color: AppColors.textHint,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                                    const Expanded(child: Divider(color: AppColors.divider, thickness: 1)),
+                                  ],
+                                ),
+                              ),
+                              ...unlinked.map((c) => buildAccNode(c)),
+                            ],
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                  )
+                : const SizedBox(width: double.infinity),
           ),
         ],
       ),

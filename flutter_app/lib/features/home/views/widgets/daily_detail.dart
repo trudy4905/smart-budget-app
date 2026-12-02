@@ -1,4 +1,3 @@
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_app/core/models/transaction.dart';
 import 'package:flutter_app/core/models/account.dart';
@@ -37,6 +36,7 @@ class DailyDetail extends StatelessWidget {
     final dailyExpense = txs.where((t) => t.type == 'expense').fold(0, (s, t) => s + t.amount);
     final dailyIncome = txs.where((t) => t.type == 'income').fold(0, (s, t) => s + t.amount);
     final total = dailyIncome - dailyExpense;
+    final accountMap = {for (final a in accounts) a.id: a};
 
     return Column(
       children: [
@@ -74,24 +74,26 @@ class DailyDetail extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text('등록된 내역이 없습니다', style: TextStyle(color: AppColors.textHint, fontSize: 13)),
                       const SizedBox(height: 4),
-                      Text('+ 항목 추가를 눌러 기록해보세요', style: TextStyle(color: const Color(0xFFF8FAFC), fontSize: 11)),
+                      const Text('+ 항목 추가를 눌러 기록해보세요', style: TextStyle(color: AppColors.textHint, fontSize: 11)),
                     ],
                   ),
                 )
         else
-          ListView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  itemCount: txs.length,
-                  itemBuilder: (context, i) => _TxItem(
-                    tx: txs[i],
-                    accounts: accounts,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Column(
+              children: [
+                for (final tx in txs)
+                  _TxItem(
+                    tx: tx,
+                    account: accountMap[tx.accountId],
                     getCategoryInfo: getCategoryInfo,
                     onDeleteTransaction: onDeleteTransaction,
                     onDeleteRecurringTransactions: onDeleteRecurringTransactions,
                   ),
-                ),
+              ],
+            ),
+          ),
       ],
     );
   }
@@ -99,14 +101,14 @@ class DailyDetail extends StatelessWidget {
 
 class _TxItem extends StatelessWidget {
   final Transaction tx;
-  final List<Account> accounts;
+  final Account? account;
   final CategoryInfo Function(String category) getCategoryInfo;
   final void Function(String id) onDeleteTransaction;
   final void Function(String recurringId) onDeleteRecurringTransactions;
 
   const _TxItem({
     required this.tx,
-    required this.accounts,
+    required this.account,
     required this.getCategoryInfo,
     required this.onDeleteTransaction,
     required this.onDeleteRecurringTransactions,
@@ -114,7 +116,7 @@ class _TxItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final acc = accounts.firstWhereOrNull((a) => a.id == tx.accountId);
+    final acc = account;
     final catInfo = getCategoryInfo(tx.category);
     final isExpense = tx.type == 'expense';
     final amountColor = isExpense ? AppColors.expense : const Color(0xFF059669);

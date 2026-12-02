@@ -407,47 +407,50 @@ class _AssetBarChartWidgetState extends State<AssetBarChartWidget> {
                 ]
               : [],
         ),
-        child: ClipRRect(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
-          child: Column(
-            children: [
-              // 상단: 지출 블록 (연한 핑크 솔리드)
-              if (expenseRatio > 0)
-                Expanded(
-                  flex: (expenseRatio * 1000).toInt().clamp(1, 1000),
-                  child: Container(
-                    width: double.infinity,
-                    color: const Color(0xFFFCE4EC),
+        child: Column(
+          children: [
+            // 상단: 지출 블록 (연한 핑크 솔리드)
+            if (expenseRatio > 0)
+              Expanded(
+                flex: (expenseRatio * 1000).toInt().clamp(1, 1000),
+                child: Container(
+                  width: double.infinity,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFFCE4EC),
+                    borderRadius: BorderRadius.vertical(top: Radius.circular(10)),
                   ),
                 ),
+              ),
 
-              // 수입과 지출 사이 얇은 경계선
-              if (expenseRatio > 0 && incomeRatio > 0)
-                Container(
-                  height: 1.2,
-                  color: isSelected ? const Color(0xFFD81B60) : const Color(0xFFF48FB1),
-                ),
+            // 수입과 지출 사이 얇은 경계선
+            if (expenseRatio > 0 && incomeRatio > 0)
+              Container(
+                height: 1.2,
+                color: isSelected ? const Color(0xFFD81B60) : const Color(0xFFF48FB1),
+              ),
 
-              // 하단: 수입 블록 (진한 마젠타 그라데이션)
-              if (incomeRatio > 0)
-                Expanded(
-                  flex: (incomeRatio * 1000).toInt().clamp(1, 1000),
-                  child: Container(
-                    width: double.infinity,
-                    decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Color(0xFFE91E63),
-                          Color(0xFFAD1457),
-                        ],
-                      ),
+            // 하단: 수입 블록 (진한 마젠타 그라데이션)
+            if (incomeRatio > 0)
+              Expanded(
+                flex: (incomeRatio * 1000).toInt().clamp(1, 1000),
+                child: Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    borderRadius: expenseRatio <= 0
+                        ? const BorderRadius.vertical(top: Radius.circular(10))
+                        : null,
+                    gradient: const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Color(0xFFE91E63),
+                        Color(0xFFAD1457),
+                      ],
                     ),
                   ),
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
       ),
     );

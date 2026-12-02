@@ -106,8 +106,12 @@ class RecurringExpenseSectionUI extends StatelessWidget {
             ),
           ),
         ),
-        AnimatedCrossFade(
-          firstChild: Column(
+        AnimatedSize(
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOutCubic,
+          alignment: Alignment.topCenter,
+          child: isExpanded
+              ? Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (recurringTxs.isEmpty && cards.isEmpty)
@@ -197,10 +201,8 @@ class RecurringExpenseSectionUI extends StatelessWidget {
                 );
               }),
             ],
-          ),
-          secondChild: const SizedBox(width: double.infinity),
-          crossFadeState: isExpanded ? CrossFadeState.showFirst : CrossFadeState.showSecond,
-          duration: const Duration(milliseconds: 200),
+          )
+              : const SizedBox(width: double.infinity),
         ),
       ],
     );

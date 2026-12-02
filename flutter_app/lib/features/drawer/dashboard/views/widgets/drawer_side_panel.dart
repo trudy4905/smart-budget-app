@@ -12,8 +12,6 @@ class DrawerSidePanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String title = '';
-    List<Widget> children = [];
-
     List<_SortItem> sortItems = [];
 
     if (openPanelType == 'income') {
@@ -52,7 +50,6 @@ class DrawerSidePanel extends StatelessWidget {
     }
 
     sortItems.sort((a, b) => a.day.compareTo(b.day));
-    children = sortItems.map((item) => _buildListItem(item.date, item.category, item.memo, item.amount, item.color)).toList();
 
     return Container(
       decoration: BoxDecoration(
@@ -71,11 +68,15 @@ class DrawerSidePanel extends StatelessWidget {
             child: Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.textMain)),
           ),
           Expanded(
-            child: children.isEmpty
-                ? Center(child: Text('내역 없음', style: TextStyle(color: AppColors.textHint)))
-                : ListView(
+            child: sortItems.isEmpty
+                ? const Center(child: Text('내역 없음', style: TextStyle(color: AppColors.textHint)))
+                : ListView.builder(
                     padding: const EdgeInsets.symmetric(vertical: 8),
-                    children: children,
+                    itemCount: sortItems.length,
+                    itemBuilder: (context, index) {
+                      final item = sortItems[index];
+                      return _buildListItem(item.date, item.category, item.memo, item.amount, item.color);
+                    },
                   ),
           ),
         ],

@@ -40,9 +40,11 @@ class _HomeScreenState extends State<HomeScreen> {
       drawer: const AppDrawer(),
       body: Stack(
         children: [
-          Consumer4<UiViewModel, AccountViewModel, CategoryViewModel, TransactionViewModel>(
-            builder: (context, uiVM, accountVM, catVM, txVM, _) {
-              final targetIndex = (uiVM.currentDate.year - 2000) * 12 + (uiVM.currentDate.month - 1);
+          Selector<UiViewModel, DateTime>(
+            selector: (_, uiVM) => uiVM.currentDate,
+            builder: (context, currentDate, _) {
+              final uiVM = context.read<UiViewModel>();
+              final targetIndex = (currentDate.year - 2000) * 12 + (currentDate.month - 1);
               if (!_isPageControllerInitialized) {
                 _pageController = PageController(initialPage: targetIndex);
                 _isPageControllerInitialized = true;
@@ -62,10 +64,10 @@ class _HomeScreenState extends State<HomeScreen> {
               return SafeArea(
                 child: Column(
                   children: [
-                    _buildHeader(uiVM),
+                    _buildHeader(uiVM, currentDate),
                     MonthCarousel(
                       key: _carouselKey,
-                      currentDate: uiVM.currentDate,
+                      currentDate: currentDate,
                       onMonthSelected: (month) {
                         uiVM.setCurrentAndSelectedDate(
                           month,
@@ -88,47 +90,61 @@ class _HomeScreenState extends State<HomeScreen> {
                         },
                         itemBuilder: (context, index) {
                           final pageDate = DateTime(2000 + (index ~/ 12), (index % 12) + 1, 1);
-                          return LayoutBuilder(
-                            builder: (context, constraints) {
-                              return SingleChildScrollView(
-                                child: Column(
-                                  children: [
-                                    SizedBox(
-                                      height: constraints.maxHeight,
-                                      child: CalendarGrid(
-                                        currentDate: pageDate,
-                                        selectedDateStr: uiVM.selectedDateStr,
-                                        accounts: accountVM.accounts,
-                                        getTransactionsForDate: context.read<DashboardViewModel>().getTransactionsForDate,
-                                        getCategoryInfo: catVM.getCategoryInfo,
-                                        onDateSelected: (dateStr, isOtherMonth) {
-                                          if (isOtherMonth) {
-                                            final parts = dateStr.split('-');
-                                            if (parts.length == 3) {
-                                              uiVM.setCurrentAndSelectedDate(
-                                                DateTime(int.parse(parts[0]), int.parse(parts[1]), 1),
-                                                dateStr,
-                                              );
-                                              _carouselKey.currentState?.scrollToActive();
-                                              return;
-                                            }
-                                          }
-                                          uiVM.setSelectedDate(dateStr);
-                                        },
-                                      ),
-                                    ),
-                                    const Divider(color: AppColors.surface, height: 1),
-                                    DailyDetail(
-                                      selectedDateStr: uiVM.selectedDateStr,
-                                      transactions: context.read<DashboardViewModel>().getTransactionsForDate(uiVM.selectedDateStr),
-                                      accounts: accountVM.accounts,
-                                      getCategoryInfo: catVM.getCategoryInfo,
-                                      onDeleteTransaction: txVM.deleteTransaction,
-                                      onDeleteRecurringTransactions: txVM.deleteRecurringTransactions,
-                                    ),
-                                    SizedBox(height: constraints.maxHeight / 2),
-                                  ],
-                                ),
+                          return Selector<UiViewModel, ({String selectedDate, String accountsKey, String drawerFilter})>(
+                            selector: (_, vm) => (
+                              selectedDate: vm.selectedDateStr,
+                              accountsKey: vm.selectedAccountIds.join(','),
+                              drawerFilter: vm.drawerFilter,
+                            ),
+                            builder: (context, uiSlice, _) {
+                              return Consumer3<AccountViewModel, CategoryViewModel, TransactionViewModel>(
+                                builder: (context, accountVM, catVM, txVM, _) {
+                                  final dashVM = context.read<DashboardViewModel>();
+                                  return LayoutBuilder(
+                                    builder: (context, constraints) {
+                                      return SingleChildScrollView(
+                                        child: Column(
+                                          children: [
+                                            SizedBox(
+                                              height: constraints.maxHeight,
+                                              child: CalendarGrid(
+                                                currentDate: pageDate,
+                                                selectedDateStr: uiSlice.selectedDate,
+                                                accounts: accountVM.accounts,
+                                                getTransactionsForDate: dashVM.getTransactionsForDate,
+                                                getCategoryInfo: catVM.getCategoryInfo,
+                                                onDateSelected: (dateStr, isOtherMonth) {
+                                                  if (isOtherMonth) {
+                                                    final parts = dateStr.split('-');
+                                                    if (parts.length == 3) {
+                                                      uiVM.setCurrentAndSelectedDate(
+                                                        DateTime(int.parse(parts[0]), int.parse(parts[1]), 1),
+                                                        dateStr,
+                                                      );
+                                                      _carouselKey.currentState?.scrollToActive();
+                                                      return;
+                                                    }
+                                                  }
+                                                  uiVM.setSelectedDate(dateStr);
+                                                },
+                                              ),
+                                            ),
+                                            const Divider(color: AppColors.surface, height: 1),
+                                            DailyDetail(
+                                              selectedDateStr: uiSlice.selectedDate,
+                                              transactions: dashVM.getTransactionsForDate(uiSlice.selectedDate),
+                                              accounts: accountVM.accounts,
+                                              getCategoryInfo: catVM.getCategoryInfo,
+                                              onDeleteTransaction: txVM.deleteTransaction,
+                                              onDeleteRecurringTransactions: txVM.deleteRecurringTransactions,
+                                            ),
+                                            SizedBox(height: constraints.maxHeight / 2),
+                                          ],
+                                        ),
+                                      );
+                                    },
+                                  );
+                                },
                               );
                             },
                           );
@@ -154,7 +170,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildHeader(UiViewModel uiVM) {
+  Widget _buildHeader(UiViewModel uiVM, DateTime currentDate) {
     final now = DateTime.now();
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
@@ -187,7 +203,7 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('${uiVM.currentDate.year}년 ${uiVM.currentDate.month}월',
+                  Text('${currentDate.year}년 ${currentDate.month}월',
                       style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textMain)),
                   const SizedBox(width: 4),
                   const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.primary, size: 22),

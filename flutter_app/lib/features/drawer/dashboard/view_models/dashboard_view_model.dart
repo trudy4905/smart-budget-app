@@ -13,6 +13,9 @@ class DashboardViewModel extends ChangeNotifier {
   final UiViewModel uiVM;
 
   Map<String, List<Transaction>>? _txByDateCache;
+  Map<String, List<Transaction>>? _txByMonthAllFilterCache;
+  Map<String, List<Transaction>>? _txByMonthDrawerFilterCache;
+  Map<String, List<_DatedTx>>? _cardExpenseCache;
   final Map<String, List<Transaction>> _cardBillEventsCache = {};
   final Map<String, DashboardSummary> _summaryCache = {};
   final Map<String, int> _bankBalanceCache = {};
@@ -33,6 +36,9 @@ class DashboardViewModel extends ChangeNotifier {
 
   void _onChanged() {
     _txByDateCache = null;
+    _txByMonthAllFilterCache = null;
+    _txByMonthDrawerFilterCache = null;
+    _cardExpenseCache = null;
     _cardBillEventsCache.clear();
     _summaryCache.clear();
     _bankBalanceCache.clear();
@@ -101,15 +107,29 @@ class DashboardViewModel extends ChangeNotifier {
     );
   }
 
+  Map<String, List<_DatedTx>> _ensureCardExpenseCache() {
+    if (_cardExpenseCache != null) return _cardExpenseCache!;
+    final map = <String, List<_DatedTx>>{};
+    for (final t in transactions) {
+      if (t.type != 'expense') continue;
+      final txDate = _parseDate(t.date);
+      if (txDate == null) continue;
+      map.putIfAbsent(t.accountId, () => <_DatedTx>[]).add(_DatedTx(t, txDate));
+    }
+    _cardExpenseCache = map;
+    return map;
+  }
+
   /// 이용 기간 내 카드 사용액 합계.
   int _sumCardTransactions(String cardId, DateTime start, DateTime end) {
     if (!_isAccountSelected(cardId)) return 0;
+    final list = _ensureCardExpenseCache()[cardId];
+    if (list == null) return 0;
     int sum = 0;
-    for (final t in transactions) {
-      if (t.accountId != cardId || t.type != 'expense') continue;
-      final txDate = _parseDate(t.date);
-      if (txDate == null) continue;
-      if (!txDate.isBefore(start) && !txDate.isAfter(end)) sum += t.amount;
+    for (final item in list) {
+      if (!item.date.isBefore(start) && !item.date.isAfter(end)) {
+        sum += item.tx.amount;
+      }
     }
     return sum;
   }
@@ -117,12 +137,15 @@ class DashboardViewModel extends ChangeNotifier {
   /// [acc]의 [year]년 [month]월 결제 청구 정보.
   CardPaymentInfo getCardPaymentInfo(Account acc, int year, int month) {
     final cycle = _billingCycle(acc, year, month);
-
-    final recurringTxs = transactions.where((t) {
-      if (t.accountId != acc.id || !t.isRecurring || t.type != 'expense') return false;
-      final txDate = _parseDate(t.date);
-      return txDate != null && cycle.contains(txDate);
-    }).toList();
+    final cardList = _ensureCardExpenseCache()[acc.id];
+    final recurringTxs = <Transaction>[];
+    if (cardList != null) {
+      for (final item in cardList) {
+        if (item.tx.isRecurring && cycle.contains(item.date)) {
+          recurringTxs.add(item.tx);
+        }
+      }
+    }
 
     return CardPaymentInfo(
       account: acc,
@@ -197,15 +220,28 @@ class DashboardViewModel extends ChangeNotifier {
     return events;
   }
 
+  Map<String, List<Transaction>> _buildMonthIndex({required bool ignoreDrawerFilter}) {
+    final map = <String, List<Transaction>>{};
+    for (final t in transactions) {
+      if (!isTransactionMatchingSelection(t, ignoreDrawerFilter: ignoreDrawerFilter)) continue;
+      final txDate = _parseDate(t.date);
+      if (txDate == null) continue;
+      final key = '${txDate.year}_${txDate.month}';
+      map.putIfAbsent(key, () => <Transaction>[]).add(t);
+    }
+    return map;
+  }
+
   /// 해당 월의 원본 거래 (카드대금 등 가상 항목 없음).
   List<Transaction> getTransactionsForMonth(int year, int month, {bool ignoreDrawerFilter = false}) {
-    return transactions.where((t) {
-      final txDate = _parseDate(t.date);
-      return txDate != null &&
-          txDate.year == year &&
-          txDate.month == month &&
-          isTransactionMatchingSelection(t, ignoreDrawerFilter: ignoreDrawerFilter);
-    }).toList();
+    final key = '${year}_$month';
+    if (ignoreDrawerFilter) {
+      _txByMonthAllFilterCache ??= _buildMonthIndex(ignoreDrawerFilter: true);
+      return _txByMonthAllFilterCache![key] ?? const [];
+    } else {
+      _txByMonthDrawerFilterCache ??= _buildMonthIndex(ignoreDrawerFilter: false);
+      return _txByMonthDrawerFilterCache![key] ?? const [];
+    }
   }
 
   /// 소비 기준 월 합계 (거래일 기준, 카드 사용분 포함).
@@ -420,4 +456,10 @@ class _BillingCycle {
   const _BillingCycle({required this.start, required this.end, required this.paymentDate});
 
   bool contains(DateTime date) => !date.isBefore(start) && !date.isAfter(end);
+}
+
+class _DatedTx {
+  final Transaction tx;
+  final DateTime date;
+  const _DatedTx(this.tx, this.date);
 }

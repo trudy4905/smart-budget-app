@@ -135,21 +135,22 @@ class AssetSummaryCardUI extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                ImageFiltered(
-                  imageFilter: ImageFilter.blur(
-                    sigmaX: isAssetVisible ? 0 : 8,
-                    sigmaY: isAssetVisible ? 0 : 8,
-                  ),
-                  child: Text(
+                Builder(builder: (context) {
+                  final amountText = Text(
                     '${formatNumber(totalAssets)}원',
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.w700,
                       color: AppColors.textMain,
                       letterSpacing: -0.5,
                     ),
-                  ),
-                ),
+                  );
+                  if (isAssetVisible) return amountText;
+                  return ImageFiltered(
+                    imageFilter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+                    child: amountText,
+                  );
+                }),
                 if (onOpenDetail != null)
                   GestureDetector(
                     onTap: onOpenDetail,
